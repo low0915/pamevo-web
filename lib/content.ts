@@ -253,9 +253,9 @@ export const SEO = {
   titleTemplate: "%s | PA Projects",
   home: {
     path: "/",
-    title: "Aluminium Windows and Doors Malaysia | PA Projects",
+    title: "Window and Door Systems Malaysia | PA Projects x MEVO",
     description:
-      "PA Projects offers premium MEVO aluminium windows and doors in Malaysia. Discover innovative window and door systems at our Shah Alam showroom.",
+      "Explore premium window and door systems in Malaysia by PA Projects x MEVO. Aluminium windows, sliding doors, installation and after-sales service.",
     /** The client's keyword brief. Google ignores the keywords meta tag; it is
         here because the brief asked for it and Bing still glances at it. The
         same phrases are also worked into titles and descriptions, which is
@@ -452,6 +452,10 @@ export const HERO = {
   /** Set on one line on the hero's first slide. */
   tagline: "Innovation. Performance. Affordable.",
   subheading: "Modern Aluminium Windows & Doors in Malaysia",
+  /** The first slide's button. It opens WhatsApp in a new tab with the
+      enquiry already typed, so the reader only has to press send. */
+  quote: "Get a Quotation",
+  quoteMessage: "Hi, I would like to enquire about your windows and doors.",
   /** The first slide's picture: the product in use, a full-height sliding
       door opened onto a terrace pool. Replaced the abstract chrome footage
       (/hero-video.mp4, still in public/), which showed no window or door. */
@@ -464,8 +468,11 @@ export const HERO = {
    * and the layout is untouched. Kept in sync with SEO.home.title by hand -
    * they are the same claim written for two different readers.
    */
-  heading:
-    "PA Projects — aluminium windows and doors in Malaysia, with partner MEVO",
+  heading: "Premium Window and Door Systems in Malaysia",
+  /** The same heading as it is set on the slide from `md` up: two lines, so
+      it stays on the light half of the photograph instead of running over the
+      dark door frame. Joined with a space it must read exactly as `heading`. */
+  headingLines: ["Premium Window and Door", "Systems in Malaysia"],
   /**
    * The slides after the first, in order. Each leads somewhere: `href` is the
    * English path, and the hero prefixes it for /zh and /bm.
@@ -546,6 +553,8 @@ export const HERO = {
 export const HERO_ZH: Partial<typeof HERO> = {
   tagline: "创新。性能。实惠。",
   subheading: "通过高性能门窗系统重新定义现代生活",
+  quote: "获取报价",
+  quoteMessage: "您好，我想咨询一下门窗。",
   /**
    * The real <h1>, translated now that Chinese has a URL of its own.
    *
@@ -556,7 +565,8 @@ export const HERO_ZH: Partial<typeof HERO> = {
    * that is otherwise Chinese is the one thing most likely to cost the page its
    * own language.
    */
-  heading: "PA Projects —— 马来西亚铝合金门窗专家，合作伙伴 MEVO",
+  heading: "马来西亚高端门窗系统",
+  headingLines: ["马来西亚高端门窗系统"],
 };
 
 /**
@@ -572,10 +582,12 @@ export const HERO_ZH: Partial<typeof HERO> = {
  */
 export const HERO_BM: Partial<typeof HERO> = {
   tagline: "Inovasi. Prestasi. Mampu Milik.",
+  quote: "Dapatkan Sebut Harga",
+  quoteMessage: "Hai, saya ingin bertanya tentang tingkap dan pintu anda.",
   subheading:
     "Mentakrif Semula Kehidupan Moden Melalui Sistem Tingkap & Pintu Berprestasi Tinggi",
-  heading:
-    "PA Projects — pakar tingkap dan pintu aluminium di Malaysia, bersama rakan kongsi MEVO",
+  heading: "Sistem Tingkap dan Pintu Premium di Malaysia",
+  headingLines: ["Sistem Tingkap dan Pintu", "Premium di Malaysia"],
 };
 
 export const BACKGROUND = {
@@ -826,7 +838,7 @@ export const DOOR_COLLECTION = {
       name: "Modern Interior Doors",
       tagline: "Sleek Design. Timeless Elegance.",
       description:
-        "Enhance your interior with modern door designs featuring clean lines, elegant finishes, and a sophisticated appearance.",
+        "Modern aluminium interior doors for Malaysian homes, with slim frames, clean lines and elegant finishes.",
       image: "/products/14.jpg",
       alt: "Black-panelled room with a slim black-framed interior door with an arched glass grille",
       href: "/our-products#interior",
@@ -835,7 +847,7 @@ export const DOOR_COLLECTION = {
       name: "Luxury Double Doors",
       tagline: "A Grand Entrance. A Lasting Impression.",
       description:
-        "Make a statement with beautifully crafted double doors that bring a bold, luxurious touch to residential and commercial spaces.",
+        "Luxury double entrance doors for homes and commercial spaces in Malaysia, made for a grand first impression.",
       image: "/products/17.jpg",
       alt: "Dark double entry door with a bronze medallion handle under a columned porch",
       href: "/our-products#entrance",
@@ -844,7 +856,7 @@ export const DOOR_COLLECTION = {
       name: "Glass Interior Doors",
       tagline: "Modern Simplicity. Beautiful Spaces.",
       description:
-        "Create bright, stylish interiors with elegant glass door designs that balance privacy, natural light, and contemporary aesthetics.",
+        "Aluminium-framed glass interior doors that let natural light through your home while keeping your privacy.",
       image: "/products/13.jpg",
       alt: "Black-framed arched French sliding doors in reeded glass closing off a kitchen",
       href: "/our-products#interior",
@@ -853,7 +865,7 @@ export const DOOR_COLLECTION = {
       name: "Casement Windows",
       tagline: "Open Wide. Seal Tight.",
       description:
-        "Thermally broken casement windows that swing fully open for fresh air, and close onto an unbroken perimeter seal that keeps out heat, rain and noise.",
+        "Thermally broken aluminium casement windows that open wide and seal out Malaysian heat, rain and noise.",
       image: "/products/01.jpg",
       alt: "Living room with a tall dark-framed casement window opening onto a misty pine forest",
       href: "/our-products#dm106-casement-window",
@@ -862,7 +874,7 @@ export const DOOR_COLLECTION = {
       name: "Sliding Windows",
       tagline: "Slim Lines. Smooth Glide.",
       description:
-        "Space-saving sliding windows with slim sightlines and a quiet, smooth glide, secured by a double-hook lock with child lock and ready for an insect screen.",
+        "Slim aluminium sliding windows with a smooth glide, double-hook lock and an optional insect screen.",
       image: "/products/04.jpg",
       alt: "Pale living room with a wide sliding window, half of it covered by an insect screen, looking onto a forested hillside",
       href: "/our-products#dm132-sliding-window",
@@ -1838,6 +1850,7 @@ export const CONTACT = {
       phone: "Phone",
       email: "Email",
       address: "Showroom & office",
+      hours: "Showroom operating hours",
       company: "Registered as",
     },
   },
@@ -1924,6 +1937,7 @@ export const CONTACT_ZH: Partial<typeof CONTACT> = {
       phone: "电话",
       email: "电邮",
       address: "展厅与办公室",
+      hours: "展厅营业时间",
       company: "注册公司名称",
     },
   },
@@ -2006,6 +2020,7 @@ export const CONTACT_BM: Partial<typeof CONTACT> = {
       phone: "Telefon",
       email: "E-mel",
       address: "Bilik pameran & pejabat",
+      hours: "Waktu operasi bilik pameran",
       company: "Didaftarkan sebagai",
     },
   },
@@ -2674,6 +2689,42 @@ export const PROJECTS_BM: Partial<typeof PROJECTS> = {
     label: PROJECT_LABELS_BM[i],
   })),
 };
+
+/**
+ * The showroom's opening hours: printed in the footer and on /contact, and the
+ * source of `openingHoursSpecification` in lib/schema.ts, so the hours Google
+ * shows in a Maps result cannot drift from the hours the page prints.
+ *
+ * `days` is the reading form (translated per locale below); `dayOfWeek`,
+ * `opens` and `closes` are the machine form schema.org wants. Sunday is not
+ * listed, which is how schema.org says "closed".
+ */
+export const HOURS = {
+  heading: "Operating Hours",
+  rows: [
+    {
+      days: "Monday to Friday",
+      time: "9:00 AM – 6:00 PM",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    {
+      days: "Saturday",
+      time: "9:00 AM – 2:00 PM",
+      dayOfWeek: ["Saturday"],
+      opens: "09:00",
+      closes: "14:00",
+    },
+  ],
+};
+
+/** Day names per locale, parallel to HOURS.rows. Times stay as written. */
+export const HOURS_DAYS = {
+  EN: ["Monday to Friday", "Saturday"],
+  ZH: ["星期一至星期五", "星期六"],
+  BM: ["Isnin hingga Jumaat", "Sabtu"],
+} as const;
 
 export const FOOTER = {
   brand: "PA PROJECTS",

@@ -34,8 +34,24 @@ type PageMeta = {
   title: string;
   description: string;
   keywords?: readonly string[];
-  /** Site-relative. Falls through to app/opengraph-image.tsx when absent. */
+  /** Site-relative. Falls back to DEFAULT_IMAGE when absent. */
   image?: { url: string; alt: string };
+};
+
+/**
+ * The share card from app/opengraph-image.tsx, named explicitly.
+ *
+ * Next attaches that file to pages automatically only through a root layout at
+ * the same level, and this site has none — (en), (bm) and (zh) each own their
+ * own root layout. So the card was built and served at /opengraph-image but no
+ * page linked to it, and every page without its own photograph shipped with no
+ * og:image at all. Size and alt mirror the exports in that file.
+ */
+const DEFAULT_IMAGE = {
+  url: "/opengraph-image",
+  alt: "PA Projects — aluminium windows, doors and sunrooms, Shah Alam",
+  width: 1200,
+  height: 630,
 };
 
 /**
@@ -72,6 +88,7 @@ export function pageMetadata(
 ): Metadata {
   const url = path === "/" ? SITE.url : `${SITE.url}${path}`;
   const alternates = languages(path);
+  const ogImage = image ?? DEFAULT_IMAGE;
 
   return {
     title,
@@ -92,13 +109,13 @@ export function pageMetadata(
       url,
       title,
       description,
-      ...(image ? { images: [{ url: image.url, alt: image.alt }] } : {}),
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image.url] } : {}),
+      images: [{ url: ogImage.url, alt: ogImage.alt }],
     },
   };
 }

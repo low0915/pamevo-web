@@ -1,6 +1,6 @@
 import { siWhatsapp } from "simple-icons";
 
-import { CONTACT, FOOTER, WHATSAPP } from "@/lib/content";
+import { CONTACT, FOOTER, HOURS, HOURS_DAYS, WHATSAPP } from "@/lib/content";
 import { JsonLd } from "@/components/site/JsonLd";
 import { contactGraph } from "@/lib/schema";
 import type { Locale } from "@/lib/locale";
@@ -41,7 +41,8 @@ export function ContactBody({
   copy: typeof CONTACT;
   locale?: Locale;
 }) {
-  const detail = [
+  const days = HOURS_DAYS[locale];
+  const detail: { label: string; value: React.ReactNode; href?: string }[] = [
     {
       label: copy.details.labels.phone,
       value: FOOTER.phone,
@@ -53,6 +54,18 @@ export function ContactBody({
       href: FOOTER.emailHref,
     },
     { label: copy.details.labels.address, value: FOOTER.address },
+    {
+      label: copy.details.labels.hours,
+      value: (
+        <span className="grid gap-1">
+          {HOURS.rows.map((row, i) => (
+            <span key={row.opens + row.closes}>
+              {days[i]}: {row.time}
+            </span>
+          ))}
+        </span>
+      ),
+    },
     { label: copy.details.labels.company, value: FOOTER.company },
   ];
 

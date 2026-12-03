@@ -2,6 +2,7 @@ import {
   ADDRESS,
   BACKGROUND,
   FOOTER,
+  HOURS,
   SEO,
   SEO_ZH,
   SEO_BM,
@@ -142,6 +143,12 @@ function showroom() {
        section opens on, rather than a second copy of the path. */
     image: `${SITE.url}${encodeURI(BACKGROUND.images[0].src)}`,
     currenciesAccepted: "MYR",
+    openingHoursSpecification: HOURS.rows.map((row) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: row.dayOfWeek,
+      opens: row.opens,
+      closes: row.closes,
+    })),
     areaServed: { "@type": "Country", name: "Malaysia" },
     sameAs: profiles(),
   };

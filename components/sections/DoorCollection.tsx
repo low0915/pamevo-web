@@ -169,7 +169,7 @@ export function DoorCollection() {
                         caption was cropped at the panel edge on a tablet.
                         The trailing rem is the caption's own padding. */}
                     <span
-                      className="block w-[min(34rem,calc(100vw-6rem))] md:w-[min(34rem,calc((100vw-4rem-var(--gaps))*var(--share)-4rem))] lg:w-[min(34rem,calc((100vw-5rem-var(--gaps))*var(--share)-5rem))]"
+                      className="block w-[min(40rem,calc(100vw-6rem))] md:w-[min(40rem,calc((100vw-4rem-var(--gaps))*var(--share)-4rem))] lg:w-[min(40rem,calc((100vw-5rem-var(--gaps))*var(--share)-5rem))]"
                       style={
                         {
                           "--share": OPEN_GROW / (OPEN_GROW + copy.categories.length - 1),
@@ -186,7 +186,17 @@ export function DoorCollection() {
                       <span className="mt-2 block text-sm font-medium tracking-wide opacity-90 md:text-base">
                         {category.tagline}
                       </span>
-                      <span className="mt-3 hidden max-w-[48ch] text-sm leading-relaxed opacity-80 sm:block md:text-base">
+                      {/* Two lines at most. The copy is written to fit two
+                          lines of the caption's width, the caption runs to
+                          40rem rather than a 48ch measure, and the size steps
+                          up only from `xl` where the open panel is wide enough.
+                          Hidden from `md` to `lg`: there the open panel is half
+                          of a tablet-width row, about 264px, and no sentence
+                          worth reading fits two lines of that, so the panel
+                          keeps its name and tagline rather than showing a
+                          sentence cut off with an ellipsis. The clamp is a
+                          backstop; the full sentence stays in the HTML. */}
+                      <span className="mt-3 hidden text-sm leading-relaxed opacity-80 sm:line-clamp-2 md:hidden lg:line-clamp-2 xl:text-base">
                         {category.description}
                       </span>
                       <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium md:mt-5">

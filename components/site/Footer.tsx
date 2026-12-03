@@ -7,7 +7,7 @@ import {
   siTiktok,
   siXiaohongshu,
 } from "simple-icons";
-import { FOOTER, LOGO_ALT } from "@/lib/content";
+import { FOOTER, HOURS, LOGO_ALT } from "@/lib/content";
 import { Z } from "@/lib/z";
 import { MetalRule } from "@/components/ui/MetalRule";
 import { FooterBlurb } from "./FooterBlurb";
@@ -58,12 +58,18 @@ export function Footer() {
             </h2>
             <ul className="mt-4 grid text-base text-ink-2 lg:mt-5 lg:gap-2">
               <li>
-                <a href={FOOTER.phoneHref} className="inline-block py-2 hover:text-ink lg:py-0">
+                <a
+                  href={FOOTER.phoneHref}
+                  className="inline-block py-2 hover:text-ink lg:py-0"
+                >
                   {FOOTER.phone}
                 </a>
               </li>
               <li>
-                <a href={FOOTER.emailHref} className="inline-block py-2 hover:text-ink lg:py-0">
+                <a
+                  href={FOOTER.emailHref}
+                  className="inline-block py-2 hover:text-ink lg:py-0"
+                >
                   {FOOTER.email}
                 </a>
               </li>
@@ -93,8 +99,35 @@ export function Footer() {
               title={FOOTER.mapTitle}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="mt-5 aspect-[4/3] w-full rounded-[4px] border border-line"
+              className="mt-5 aspect-[16/9] w-full rounded-[4px] border border-line"
             />
+            {/* The hours sit with the showroom they belong to. The map went
+                from 4:3 to 16:9 to make room, so this column stays level with
+                "Reach Out to Us" beside it instead of becoming the tall one.
+                Day and time share a line where the column is wide enough for
+                both, and stack where it is not. A container query rather than
+                flex-wrap, so both rows switch together: wrapping let the long
+                "Monday to Friday" row break while "Saturday" stayed on one
+                line, which read as a mistake. English like the rest of the
+                footer chrome; /contact carries the translated days. */}
+            <h3 className="mt-5 text-sm font-medium text-ink-3">
+              {HOURS.heading}
+            </h3>
+            <div className="@container mt-2">
+              <dl className="grid gap-2 text-base text-ink-2 @[17rem]:gap-1">
+                {HOURS.rows.map((row) => (
+                  <div
+                    key={row.days}
+                    className="grid @[17rem]:flex @[17rem]:justify-between @[17rem]:gap-x-4"
+                  >
+                    <dt className="text-ink-3 @[17rem]:text-ink-2">
+                      {row.days}
+                    </dt>
+                    <dd className="tabular-nums">{row.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
 
           <div className="lg:col-span-2">

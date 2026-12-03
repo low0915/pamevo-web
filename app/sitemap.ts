@@ -16,7 +16,7 @@ import { PRODUCTS } from "@/lib/products";
  * of the same commit would differ.
  */
 const UPDATED = {
-  home: "2026-11-26",
+  home: "2026-12-03",
   products: "2026-08-27",
   contact: "2026-08-27",
   privacy: "2026-08-27",

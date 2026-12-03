@@ -1,10 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import { HERO, HERO_ZH, HERO_BM } from "@/lib/content";
+import { siWhatsapp } from "simple-icons";
+import { HERO, HERO_ZH, HERO_BM, WHATSAPP } from "@/lib/content";
 import { localePath, useCopy, useLocale } from "@/lib/locale";
 
 /** How long each slide holds before the next, in ms. */
@@ -35,10 +43,6 @@ export function Hero() {
     <HeroCarousel
       label={hero.heading}
       className="h-[100svh] min-h-[560px]"
-      /* The page's real heading. The visible lockup is the logo image, so the
-         words are given to screen readers and crawlers here, outside the
-         slides, where a slide change can never hide them. */
-      heading={<h1 className="sr-only">{hero.heading}</h1>}
       slides={[
         {
           key: "home",
@@ -69,8 +73,17 @@ export function Hero() {
                   className="h-full w-auto"
                 />
               }
-              headline={hero.tagline}
-              body={hero.subheading}
+              /* The page's h1, visible: the first slide's headline IS the
+                 heading, so there is no second, hidden copy of it. It used to
+                 be an sr-only h1 outside the slides, behind the tagline. */
+              headline={hero.headingLines}
+              headlineAs="h1"
+              body={hero.tagline}
+              cta={{
+                label: hero.quote,
+                href: `${WHATSAPP.url}&text=${encodeURIComponent(hero.quoteMessage)}`,
+                whatsapp: true,
+              }}
             />
           ),
         },
@@ -385,38 +398,57 @@ function SlideBody({
  * from `lg` up. Below `md` the headline wraps — the tagline to three lines —
  * so it reserves three lines' height there, and a shorter headline leaves the
  * space under itself rather than shifting the whole block. The button row is
- * a fixed height too, and held empty on the first slide, which has no button.
+ * a fixed height too, so every slide's button sits in the same place.
  *
  * BELOW `md` NONE OF THAT HOLDS, on purpose. There the block sits on the foot
  * of the slide rather than centring, so reserved space reads as gaps rather
  * than alignment: the headline takes only the lines it needs, the rows are
- * set close, the empty button row on the first slide is dropped, and the
- * button is the smaller 40px pill.
+ * set close, and the button is the smaller 40px pill.
  * With every row the same height on every slide, each slide's block centres
  * to the same place, and each row of one sits exactly where the same row of
  * the others was.
  */
+const BUTTON =
+  "group inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium md:h-12 md:px-7 md:text-base tracking-tight text-bg transition-transform duration-[160ms] ease-out hover:-translate-y-0.5 active:translate-y-0";
+
 function Lockup({
   mark,
   headline,
+  headlineAs: Headline = "p",
   body,
   cta,
 }: {
   mark: ReactNode;
-  headline: string;
+  /** Several lines break only from `md` up; below it the text wraps freely. */
+  headline: string | readonly string[];
+  /** "h1" on the home page's first slide, which carries the page heading. */
+  headlineAs?: "h1" | "p";
   body: string;
-  /** Every slide but the first has one. The first holds the same height empty,
-      so its lockup centres to the same place as the others'. */
-  cta?: { label: string; href: string };
+  /** `whatsapp` makes it an off-site link: a plain <a> opening in a new tab,
+      with the WhatsApp mark where the other slides carry an arrow, so the
+      reader knows before pressing that it leaves the site. */
+  cta?: { label: string; href: string; whatsapp?: boolean };
 }) {
   return (
     <>
       <div className="mb-3 flex h-6 items-end justify-center md:mb-8 md:h-9 md:justify-start lg:h-11">
         {mark}
       </div>
-      <p className="text-[clamp(1.875rem,3.5vw,5rem)] leading-[1] font-medium tracking-tighter text-ink md:whitespace-nowrap">
-        {headline}
-      </p>
+      <Headline className="text-[clamp(1.875rem,3.5vw,5rem)] leading-[1] font-medium tracking-tighter text-ink md:whitespace-nowrap">
+        {typeof headline === "string"
+          ? headline
+          : headline.map((line, i) => (
+              <Fragment key={line}>
+                {i > 0 && (
+                  <>
+                    {" "}
+                    <br className="hidden md:inline" />
+                  </>
+                )}
+                {line}
+              </Fragment>
+            ))}
+      </Headline>
       <p className="mt-3 text-base leading-relaxed text-ink md:mt-5 md:text-lg lg:whitespace-nowrap">
         {body}
       </p>
@@ -425,12 +457,27 @@ function Lockup({
           cta ? "flex" : "hidden"
         }`}
       >
-        {cta && (
-          <Link
+        {cta?.whatsapp && (
+          <a
             href={cta.href}
+            target="_blank"
+            rel="noreferrer"
             draggable={false}
-            className="group inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium md:h-12 md:px-7 md:text-base tracking-tight text-bg transition-transform duration-[160ms] ease-out hover:-translate-y-0.5 active:translate-y-0"
+            className={BUTTON}
           >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden
+              className="size-4 md:size-[18px]"
+            >
+              <path d={siWhatsapp.path} />
+            </svg>
+            {cta.label}
+          </a>
+        )}
+        {cta && !cta.whatsapp && (
+          <Link href={cta.href} draggable={false} className={BUTTON}>
             {cta.label}
             <ArrowRight
               className="size-4 transition-transform md:size-[18px] duration-200 ease-out group-hover:translate-x-0.5"
