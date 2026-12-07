@@ -375,7 +375,10 @@ export function Stats({ last = false }: { last?: boolean }) {
               height={2488}
               sizes="(max-width: 1024px) 100vw, 56vw"
               quality={80}
-              className="h-auto w-full"
+              /* Below lg it sits in the flow at full width, where its own
+                 proportion made it taller than a phone screen. A fixed, shorter
+                 band crops it instead; from lg it is the whole cut-out again. */
+              className="h-[240px] w-full object-cover object-top sm:h-[320px] lg:h-auto lg:object-[initial]"
             />
           </div>
         </div>
