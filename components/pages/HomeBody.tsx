@@ -3,6 +3,7 @@ import { WhyMevo } from "@/components/sections/WhyMevo";
 import { DoorCollection } from "@/components/sections/DoorCollection";
 import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Faq } from "@/components/sections/Faq";
 import { JsonLd } from "@/components/site/JsonLd";
 import { homeGraph } from "@/lib/schema";
 import type { Locale } from "@/lib/locale";
@@ -103,6 +104,7 @@ export function HomeBody({ locale = "EN" }: { locale?: Locale }) {
             band: no curtain, so Stats keeps its `last` runway and this
             section is only as tall as its own content. See Testimonials. */}
         <Testimonials />
+        <Faq />
       </div>
     </main>
   );

@@ -1025,6 +1025,32 @@ export function metaDescription(product: Product, limit = 155): string {
   return picked.length ? `${lead}: ${picked.join("; ")}. ${tail}` : `${lead}. ${tail}`;
 }
 
+/**
+ * The product page's <title>: the product name with the general words someone
+ * searches without a model number - "Aluminium" and "Malaysia" - worked in.
+ *
+ *   DM106 Casement Window      -> DM106 Aluminium Casement Window Malaysia
+ *   Fortune Deer Entry Door    -> Fortune Deer Aluminium Entry Door Malaysia
+ *   Aluminium-Clad Wood ...    -> unchanged, then Malaysia
+ *
+ * The interior doors get "Malaysia" only: their specification never says what
+ * they are made of, and the title must not claim more than the page does.
+ * The h1 stays the plain product name.
+ */
+export function seoTitle(product: Product): string {
+  const { title } = product;
+  const aluminium =
+    product.category !== "Interior Door Systems" && !/aluminium/i.test(title);
+  if (!aluminium) return `${title} Malaysia`;
+  /* After a leading model code ("DM106", "DM122/132"), else before the last
+     word of a named design ("Fortune Deer | Entry Door"). */
+  const model = title.match(/^(DM[\d/]+)\s+(.*)$/);
+  if (model) return `${model[1]} Aluminium ${model[2]} Malaysia`;
+  const named = title.match(/^(.*?)\s+(Entry Door)$/);
+  if (named) return `${named[1]} Aluminium ${named[2]} Malaysia`;
+  return `Aluminium ${title} Malaysia`;
+}
+
 /** The other products in a product's category, for the related strip. */
 export function related(product: Product, limit = 4): Product[] {
   return PRODUCTS.filter(

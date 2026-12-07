@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ProductSpecs } from "@/components/product/ProductSpecs";
 import { PRODUCTS_PAGE, PRODUCTS_PAGE_ZH, SEO, SEO_ZH } from "@/lib/content";
+import { guideFor } from "@/lib/guides";
 import { neighbours, productTitle, related, type Product } from "@/lib/products";
 import type { Locale } from "@/lib/paths";
 
@@ -32,6 +33,9 @@ export function ProductDetail({
   const base = seo.products.path;
   const { previous, next } = neighbours(product);
   const siblings = related(product);
+  /* The product's guide, as a crumb between the catalogue and the product.
+     English only, like the guides; the same crumb is in productGraph. */
+  const guide = locale === "EN" ? guideFor(product) : undefined;
 
   return (
     <main className="flex-1">
@@ -57,6 +61,16 @@ export function ProductDetail({
                 </Link>
               </li>
               <li aria-hidden>/</li>
+              {guide && (
+                <>
+                  <li>
+                    <Link href={guide.seo.path} className="hover:text-ink">
+                      {guide.hero.eyebrow}
+                    </Link>
+                  </li>
+                  <li aria-hidden>/</li>
+                </>
+              )}
               {/* The last crumb is the page itself, so it is not a link — the
                   same rule the JSON-LD follows by omitting `item`. */}
               <li aria-current="page" className="text-ink-2 normal-case">

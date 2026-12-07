@@ -194,7 +194,7 @@ export const WHATSAPP = {
 };
 
 /** The logo is a co-branded lockup: P.A. PROJECTS x MEVO. */
-export const LOGO_ALT = "P.A. Projects and MEVO";
+export const LOGO_ALT = "PA Projects × MEVO";
 
 /**
  * The site's own identity, for the metadata layer.
@@ -513,7 +513,7 @@ export const HERO = {
       cta: "About Us",
       href: "/our-profile",
       image: "/pa mevo_up.png",
-      alt: "The MEVO and P.A. Projects showroom and office lit at dusk",
+      alt: "The PA Projects showroom and office lit at dusk",
     },
     {
       eyebrow: "Services & Features",
@@ -603,7 +603,7 @@ export const BACKGROUND = {
   images: [
     {
       src: "/pa mevo_up.png",
-      alt: "The MEVO and P.A. Projects showroom and office lit at dusk, its glazed corner facade glowing against a deep blue sky",
+      alt: "The PA Projects showroom and office lit at dusk, its glazed corner facade glowing against a deep blue sky",
     },
     {
       src: "/pexels-aniket-suryawanshi-480804303-32649853.jpg",
@@ -625,7 +625,7 @@ export const BACKGROUND = {
    */
   isolated: {
     src: "/pa-mevo-isolated.png",
-    alt: "The MEVO and P.A. Projects showroom and office lit at dusk, cut out against the page",
+    alt: "The PA Projects showroom and office lit at dusk, cut out against the page",
     width: 2115,
     height: 1712,
   },
@@ -749,6 +749,258 @@ export const TESTIMONIALS_BM: Partial<typeof TESTIMONIALS> = {
   eyebrow: "Testimoni",
   heading: "Kata pelanggan kami.",
   googleLink: "Lihat semua di Google",
+};
+
+/**
+ * The FAQ closing the home page. The questions are worded the way people
+ * search ("where can I buy aluminium windows and doors in Malaysia"), and the
+ * same items feed the FAQPage node in lib/schema.ts, so the markup always
+ * matches what the page prints.
+ */
+export type Faq = { q: string; a: string };
+
+export const FAQ = {
+  eyebrow: "FAQ",
+  heading: "Frequently Asked Questions",
+  items: [
+    {
+      q: "Where can I find aluminium windows and doors in Malaysia?",
+      a: "PA Projects is an aluminium window and door supplier offering modern, high-performance window and door systems for residential and commercial properties across Malaysia.",
+    },
+    {
+      q: "What are the best types of windows and doors for Malaysian homes?",
+      a: "Aluminium casement windows, sliding windows, sliding doors and slimline panoramic doors are popular options for modern Malaysian homes, offering durability, functionality and contemporary designs.",
+    },
+    {
+      q: "How much do aluminium windows and doors cost in Malaysia?",
+      a: "The price of aluminium windows and doors depends on the size, design, glass specifications, hardware and installation requirements. Contact our team for a customised quotation.",
+    },
+    {
+      q: "Where can I find a window and door supplier in Shah Alam?",
+      a: "PA Projects offers aluminium window and door solutions in Shah Alam, Selangor. Visit our showroom to explore our products and receive professional consultation.",
+    },
+    {
+      q: "Are aluminium windows and doors suitable for Malaysia's weather?",
+      a: "Our aluminium window and door systems are designed to address Malaysia's tropical climate, with features such as water tightness, wind resistance, air tightness and thermal insulation.",
+    },
+    {
+      q: "What are the benefits of aluminium windows and doors?",
+      a: "Aluminium windows and doors offer durability, low maintenance, modern aesthetics and design flexibility. Selected systems also provide enhanced thermal and acoustic insulation.",
+    },
+    {
+      q: "Do you offer soundproof windows and doors in Malaysia?",
+      a: "Selected MEVO aluminium window and door systems feature acoustic insulation designed to reduce external noise and improve indoor comfort. Actual sound reduction depends on product specifications and installation.",
+    },
+    {
+      q: "Do you provide custom-made aluminium windows and doors?",
+      a: "Yes. We offer customised aluminium window and door solutions based on architectural designs, property requirements, dimensions and individual preferences.",
+    },
+    {
+      q: "Do you provide aluminium window and door installation services?",
+      a: "Yes. PA Projects provides window and door installation services, including product consultation, installation and after-sales support.",
+    },
+    {
+      q: "Can I replace my existing windows and doors during home renovation?",
+      a: "Yes. Our aluminium window and door systems are suitable for home renovation and replacement projects, subject to site assessment and structural requirements.",
+    },
+    {
+      q: "Are MEVO aluminium windows and doors SIRIM certified?",
+      a: "Selected MEVO products have SIRIM certification. Please contact our team for further information regarding product certification and technical specifications.",
+    },
+    {
+      q: "Do MEVO windows and doors come with a warranty?",
+      a: "We offer a 15-year product warranty on eligible window and door systems, subject to applicable warranty terms and conditions.",
+    },
+    {
+      q: "Do you supply windows and doors throughout Malaysia?",
+      a: "Yes. We provide aluminium window and door solutions across Malaysia, serving homeowners, contractors, architects and property developers, subject to project arrangements.",
+    },
+    {
+      q: "What is the difference between sliding windows and casement windows?",
+      a: "Sliding windows open horizontally along a track, while casement windows open using a hinged system. Both offer different advantages depending on ventilation, available space and architectural design.",
+    },
+    {
+      q: "Where is the PA Projects window and door showroom?",
+      a: "Our showroom is located at 19, Jalan 15/23, Taman Perindustrian Tiong Nam, Shah Alam, Selangor, Malaysia. Customers can explore our aluminium windows and doors in person.",
+    },
+    {
+      q: "How can I get a quotation for aluminium windows and doors?",
+      a: "Contact PA Projects through WhatsApp, our website or visit our showroom for professional consultation and a personalised quotation.",
+    },
+  ] as Faq[],
+};
+
+/**
+ * The home page FAQ, sorted into tabs so sixteen questions read as four short
+ * lists rather than one long one.
+ *
+ * `items` are POSITIONS in FAQ.items, and so in FAQ_ZH.items and FAQ_BM.items,
+ * which are written in the same order. Every position appears exactly once:
+ * a question left out of every group would never be shown. Adding a question
+ * means adding its position to one group here.
+ */
+export const FAQ_GROUPS: {
+  label: { en: string; ms: string; zh: string };
+  items: number[];
+}[] = [
+  {
+    label: { en: "Products", ms: "Produk", zh: "产品" },
+    items: [1, 13, 4, 5, 6],
+  },
+  {
+    label: { en: "Price & Warranty", ms: "Harga & Waranti", zh: "价格与保修" },
+    items: [2, 15, 11, 10],
+  },
+  {
+    label: { en: "Installation", ms: "Pemasangan", zh: "安装服务" },
+    items: [8, 7, 9],
+  },
+  {
+    label: { en: "Showroom & Coverage", ms: "Bilik Pameran & Liputan", zh: "展厅与服务范围" },
+    items: [14, 3, 0, 12],
+  },
+];
+
+export const FAQ_ZH: Partial<typeof FAQ> = {
+  eyebrow: "常见问题",
+  heading: "常见问题",
+  items: [
+    {
+      q: "在马来西亚哪里可以找到铝合金门窗？",
+      a: "PA Projects 是铝合金门窗供应商，为全马住宅及商业项目提供现代、高性能的门窗系统。",
+    },
+    {
+      q: "哪种门窗最适合马来西亚住宅？",
+      a: "铝合金平开窗、推拉窗、推拉门及极窄边框全景门是马来西亚现代住宅的热门选择，兼具耐用性、实用性与现代设计感。",
+    },
+    {
+      q: "在马来西亚，铝合金门窗的价格是多少？",
+      a: "铝合金门窗的价格取决于尺寸、设计、玻璃规格、五金配件及安装要求。欢迎联系我们的团队获取定制报价。",
+    },
+    {
+      q: "在莎阿南哪里可以找到门窗供应商？",
+      a: "PA Projects 在雪兰莪莎阿南提供铝合金门窗解决方案。欢迎莅临我们的展厅，了解产品并获得专业咨询。",
+    },
+    {
+      q: "铝合金门窗适合马来西亚的气候吗？",
+      a: "我们的铝合金门窗系统针对马来西亚的热带气候而设计，具备水密性、抗风压、气密性及隔热等性能。",
+    },
+    {
+      q: "铝合金门窗有哪些优点？",
+      a: "铝合金门窗耐用、易于保养、外观现代且设计灵活。部分系统还具备更出色的隔热与隔音性能。",
+    },
+    {
+      q: "你们在马来西亚提供隔音门窗吗？",
+      a: "部分 MEVO 铝合金门窗系统具备隔音性能，可减少外部噪音、提升室内舒适度。实际隔音效果取决于产品规格及安装情况。",
+    },
+    {
+      q: "你们提供定制铝合金门窗吗？",
+      a: "提供。我们根据建筑设计、房屋需求、尺寸及个人喜好，提供定制化的铝合金门窗解决方案。",
+    },
+    {
+      q: "你们提供铝合金门窗安装服务吗？",
+      a: "提供。PA Projects 提供门窗安装服务，包括产品咨询、安装及售后支持。",
+    },
+    {
+      q: "装修时可以更换现有的门窗吗？",
+      a: "可以。我们的铝合金门窗系统适用于住宅装修及更换项目，具体视现场评估及结构要求而定。",
+    },
+    {
+      q: "MEVO 铝合金门窗有 SIRIM 认证吗？",
+      a: "部分 MEVO 产品已获得 SIRIM 认证。如需了解产品认证及技术规格详情，请联系我们的团队。",
+    },
+    {
+      q: "MEVO 门窗有保修吗？",
+      a: "符合条件的门窗系统享有 15 年产品保修，具体以相关保修条款及条件为准。",
+    },
+    {
+      q: "你们的门窗供应覆盖全马吗？",
+      a: "是的。我们为全马的屋主、承包商、建筑师及房地产发展商提供铝合金门窗解决方案，具体视项目安排而定。",
+    },
+    {
+      q: "推拉窗和平开窗有什么区别？",
+      a: "推拉窗沿轨道水平开启，平开窗则通过铰链开启。两者各有优势，取决于通风需求、可用空间及建筑设计。",
+    },
+    {
+      q: "PA Projects 门窗展厅在哪里？",
+      a: "我们的展厅位于 19, Jalan 15/23, Taman Perindustrian Tiong Nam, Shah Alam, Selangor, Malaysia。欢迎亲临展厅体验我们的铝合金门窗。",
+    },
+    {
+      q: "如何获取铝合金门窗报价？",
+      a: "欢迎通过 WhatsApp、我们的网站或亲临展厅联系 PA Projects，获取专业咨询及个性化报价。",
+    },
+  ],
+};
+
+export const FAQ_BM: Partial<typeof FAQ> = {
+  eyebrow: "Soalan Lazim",
+  heading: "Soalan Lazim",
+  items: [
+    {
+      q: "Di manakah saya boleh mendapatkan tingkap dan pintu aluminium di Malaysia?",
+      a: "PA Projects ialah pembekal tingkap dan pintu aluminium yang menawarkan sistem tingkap dan pintu moden berprestasi tinggi untuk hartanah kediaman dan komersial di seluruh Malaysia.",
+    },
+    {
+      q: "Apakah jenis tingkap dan pintu terbaik untuk rumah di Malaysia?",
+      a: "Tingkap casement aluminium, tingkap gelongsor, pintu gelongsor dan pintu panorama berbingkai nipis ialah pilihan popular untuk rumah moden di Malaysia, menawarkan ketahanan, kefungsian dan reka bentuk kontemporari.",
+    },
+    {
+      q: "Berapakah harga tingkap dan pintu aluminium di Malaysia?",
+      a: "Harga tingkap dan pintu aluminium bergantung pada saiz, reka bentuk, spesifikasi kaca, perkakasan dan keperluan pemasangan. Hubungi pasukan kami untuk sebut harga tersuai.",
+    },
+    {
+      q: "Di manakah saya boleh mencari pembekal tingkap dan pintu di Shah Alam?",
+      a: "PA Projects menawarkan penyelesaian tingkap dan pintu aluminium di Shah Alam, Selangor. Kunjungi bilik pameran kami untuk melihat produk kami dan mendapatkan nasihat profesional.",
+    },
+    {
+      q: "Adakah tingkap dan pintu aluminium sesuai untuk cuaca Malaysia?",
+      a: "Sistem tingkap dan pintu aluminium kami direka untuk iklim tropika Malaysia, dengan ciri-ciri seperti kalis air, rintangan angin, kedap udara dan penebatan haba.",
+    },
+    {
+      q: "Apakah kelebihan tingkap dan pintu aluminium?",
+      a: "Tingkap dan pintu aluminium tahan lama, mudah dijaga, berestetika moden dan fleksibel dari segi reka bentuk. Sistem terpilih juga menawarkan penebatan haba dan bunyi yang lebih baik.",
+    },
+    {
+      q: "Adakah anda menawarkan tingkap dan pintu kalis bunyi di Malaysia?",
+      a: "Sistem tingkap dan pintu aluminium MEVO terpilih mempunyai penebatan bunyi yang direka untuk mengurangkan bunyi bising dari luar dan meningkatkan keselesaan dalam rumah. Pengurangan bunyi sebenar bergantung pada spesifikasi produk dan pemasangan.",
+    },
+    {
+      q: "Adakah anda menyediakan tingkap dan pintu aluminium yang dibuat khas?",
+      a: "Ya. Kami menawarkan penyelesaian tingkap dan pintu aluminium tersuai berdasarkan reka bentuk seni bina, keperluan hartanah, ukuran dan citarasa individu.",
+    },
+    {
+      q: "Adakah anda menyediakan perkhidmatan pemasangan tingkap dan pintu aluminium?",
+      a: "Ya. PA Projects menyediakan perkhidmatan pemasangan tingkap dan pintu, termasuk perundingan produk, pemasangan dan sokongan selepas jualan.",
+    },
+    {
+      q: "Bolehkah saya menukar tingkap dan pintu sedia ada semasa mengubah suai rumah?",
+      a: "Ya. Sistem tingkap dan pintu aluminium kami sesuai untuk projek pengubahsuaian dan penggantian rumah, tertakluk kepada penilaian tapak dan keperluan struktur.",
+    },
+    {
+      q: "Adakah tingkap dan pintu aluminium MEVO diperakui SIRIM?",
+      a: "Produk MEVO terpilih mempunyai pensijilan SIRIM. Sila hubungi pasukan kami untuk maklumat lanjut mengenai pensijilan produk dan spesifikasi teknikal.",
+    },
+    {
+      q: "Adakah tingkap dan pintu MEVO disertakan dengan waranti?",
+      a: "Kami menawarkan waranti produk 15 tahun bagi sistem tingkap dan pintu yang layak, tertakluk kepada terma dan syarat waranti yang berkenaan.",
+    },
+    {
+      q: "Adakah anda membekalkan tingkap dan pintu ke seluruh Malaysia?",
+      a: "Ya. Kami menyediakan penyelesaian tingkap dan pintu aluminium di seluruh Malaysia untuk pemilik rumah, kontraktor, arkitek dan pemaju hartanah, tertakluk kepada pengaturan projek.",
+    },
+    {
+      q: "Apakah perbezaan antara tingkap gelongsor dan tingkap casement?",
+      a: "Tingkap gelongsor dibuka secara mendatar di sepanjang landasan, manakala tingkap casement dibuka menggunakan sistem engsel. Kedua-duanya mempunyai kelebihan tersendiri bergantung pada pengudaraan, ruang yang ada dan reka bentuk seni bina.",
+    },
+    {
+      q: "Di manakah bilik pameran tingkap dan pintu PA Projects?",
+      a: "Bilik pameran kami terletak di 19, Jalan 15/23, Taman Perindustrian Tiong Nam, Shah Alam, Selangor, Malaysia. Pelanggan boleh melihat sendiri tingkap dan pintu aluminium kami.",
+    },
+    {
+      q: "Bagaimanakah saya boleh mendapatkan sebut harga tingkap dan pintu aluminium?",
+      a: "Hubungi PA Projects melalui WhatsApp, laman web kami atau kunjungi bilik pameran kami untuk nasihat profesional dan sebut harga peribadi.",
+    },
+  ],
 };
 
 /**
@@ -1839,7 +2091,7 @@ export const ENQUIRY_BM: Partial<typeof ENQUIRY> = {
  */
 export const CONTACT = {
   banner: {
-    heading: "Upgrade Your Space with P.A Projects",
+    heading: "Upgrade Your Space with PA Projects",
     lede: "Looking for premium windows and doors for your home renovation, construction project or property development?\n\nSpeak with our team today and discover the right window and door solutions for your project.\n\nServing homeowners, contractors and developers across Malaysia.",
   },
   details: {
@@ -1927,7 +2179,7 @@ export const CONTACT = {
  */
 export const CONTACT_ZH: Partial<typeof CONTACT> = {
   banner: {
-    heading: "与 P.A Projects 一起焕新您的空间",
+    heading: "与 PA Projects 一起焕新您的空间",
     lede: "正在为您的住宅翻新、建筑工程或房地产发展项目寻找高端门窗？\n\n立即与我们的团队联系，为您的项目找到合适的门窗方案。\n\n服务全马来西亚的屋主、承包商与发展商。",
   },
   details: {
@@ -2009,7 +2261,7 @@ export const CONTACT_ZH: Partial<typeof CONTACT> = {
  */
 export const CONTACT_BM: Partial<typeof CONTACT> = {
   banner: {
-    heading: "Naik Taraf Ruang Anda bersama P.A Projects",
+    heading: "Naik Taraf Ruang Anda bersama PA Projects",
     lede: "Mencari tingkap dan pintu premium untuk pengubahsuaian rumah, projek pembinaan atau pembangunan hartanah anda?\n\nHubungi pasukan kami hari ini dan temui penyelesaian tingkap dan pintu yang sesuai untuk projek anda.\n\nMelayani pemilik rumah, kontraktor dan pemaju di seluruh Malaysia.",
   },
   details: {
@@ -2103,7 +2355,7 @@ export const SERVICES = {
     },
     {
       title: "Supply & Project Solutions",
-      body: "From small residential projects to large developments, MEVO MALAYSIA provides reliable supply solutions with professional project coordination.",
+      body: "From small residential projects to large developments, PA Projects provides reliable supply solutions with professional project coordination.",
       image: {
         src: "/services/03.jpg",
         alt: "Racked lengths of extruded metal stock in an industrial warehouse",
@@ -2146,7 +2398,7 @@ const SERVICES_ITEMS_ZH = [
   },
   {
     title: "供应与项目解决方案",
-    body: "从小型住宅项目到大型开发项目，MEVO MALAYSIA 凭借专业的项目协调能力，为您提供可靠的供应解决方案。",
+    body: "从小型住宅项目到大型开发项目，PA Projects 凭借专业的项目协调能力，为您提供可靠的供应解决方案。",
   },
   {
     title: "安装与技术支持",
@@ -2182,7 +2434,7 @@ const SERVICES_ITEMS_BM = [
   },
   {
     title: "Pembekalan & Penyelesaian Projek",
-    body: "Daripada projek kediaman kecil hingga pembangunan berskala besar, MEVO MALAYSIA menyediakan penyelesaian pembekalan yang boleh diharap dengan penyelarasan projek yang profesional.",
+    body: "Daripada projek kediaman kecil hingga pembangunan berskala besar, PA Projects menyediakan penyelesaian pembekalan yang boleh diharap dengan penyelarasan projek yang profesional.",
   },
   {
     title: "Pemasangan & Sokongan Teknikal",
@@ -2837,7 +3089,7 @@ export const CONSENT = {
     intro: {
       title: "How this site uses cookies",
       description:
-        "MEVO Malaysia sets no analytics or advertising cookies. The categories below exist so that if any are ever added, they stay switched off until you say otherwise.",
+        "PA Projects sets no analytics or advertising cookies. The categories below exist so that if any are ever added, they stay switched off until you say otherwise.",
     },
     necessary: {
       title: "Strictly necessary",
@@ -3056,7 +3308,7 @@ export const PRODUCTS_PAGE = {
       this is the only place on the page that says, in plain words, what MEVO
       actually supplies. */
   subheading:
-    "Explore our completed window and door projects across Malaysia.\n\nFrom residential renovations to commercial spaces and property developments, every project reflects our commitment to quality workmanship, innovative solutions, and customer satisfaction.\n\nDiscover how P.A Projects transforms spaces through premium windows and doors.",
+    "Explore our completed window and door projects across Malaysia.\n\nFrom residential renovations to commercial spaces and property developments, every project reflects our commitment to quality workmanship, innovative solutions, and customer satisfaction.\n\nDiscover how PA Projects transforms spaces through premium windows and doors.",
   /** Names the catalogue section for screen readers. The h1 above it already
       names the page, so this heading is not repeated visually. */
   catalogLabel: "Product catalog",
@@ -3115,7 +3367,7 @@ export const PRODUCTS_PAGE_ZH: Partial<typeof PRODUCTS_PAGE> = {
   heading: "我们的产品",
   headline: ["品质，看得见。", "性能，信得过。"],
   subheading:
-    "浏览我们在马来西亚各地完成的门窗项目。\n\n从住宅翻新到商业空间与房地产发展项目，每一个项目都体现了我们对优质工艺、创新方案与客户满意的承诺。\n\n了解 P.A Projects 如何以高端门窗焕新每一个空间。",
+    "浏览我们在马来西亚各地完成的门窗项目。\n\n从住宅翻新到商业空间与房地产发展项目，每一个项目都体现了我们对优质工艺、创新方案与客户满意的承诺。\n\n了解 PA Projects 如何以高端门窗焕新每一个空间。",
   catalogLabel: "产品目录",
   viewsLabel: "视图",
   viewLabel: "目录布局",
@@ -3152,7 +3404,7 @@ export const PRODUCTS_PAGE_BM: Partial<typeof PRODUCTS_PAGE> = {
   heading: "Produk Kami",
   headline: ["Kualiti Yang Boleh Dilihat.", "Prestasi Yang Boleh Dipercayai."],
   subheading:
-    "Terokai projek tingkap dan pintu yang telah kami siapkan di seluruh Malaysia.\n\nDaripada pengubahsuaian kediaman hingga ruang komersial dan pembangunan hartanah, setiap projek mencerminkan komitmen kami terhadap mutu kerja, penyelesaian inovatif dan kepuasan pelanggan.\n\nKetahui bagaimana P.A Projects mengubah ruang melalui tingkap dan pintu premium.",
+    "Terokai projek tingkap dan pintu yang telah kami siapkan di seluruh Malaysia.\n\nDaripada pengubahsuaian kediaman hingga ruang komersial dan pembangunan hartanah, setiap projek mencerminkan komitmen kami terhadap mutu kerja, penyelesaian inovatif dan kepuasan pelanggan.\n\nKetahui bagaimana PA Projects mengubah ruang melalui tingkap dan pintu premium.",
   catalogLabel: "Katalog produk",
   viewsLabel: "Paparan",
   viewLabel: "Susun atur katalog",

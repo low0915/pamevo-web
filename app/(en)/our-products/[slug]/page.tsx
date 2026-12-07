@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/pages/ProductDetail";
 import { JsonLd } from "@/components/site/JsonLd";
 import { SEO } from "@/lib/content";
-import { metaDescription, PRODUCTS } from "@/lib/products";
+import { metaDescription, PRODUCTS, seoTitle } from "@/lib/products";
 import { productGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -46,10 +46,9 @@ export async function generateMetadata({
 
   return pageMetadata({
     path: `${SEO.products.path}/${product.slug}`,
-    /* The category earns its place in the title: "DM106 Casement Window" alone
-       repeats the h1, and the category is the word someone searching without a
-       model number would use. */
-    title: `${product.title} — ${product.category}`,
+    /* "DM106 Aluminium Casement Window Malaysia": the general words someone
+       searching without a model number would use. See seoTitle. */
+    title: seoTitle(product),
     description: metaDescription(product),
     image: { url: product.images[0].src, alt: product.images[0].alt },
   });

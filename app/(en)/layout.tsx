@@ -60,6 +60,11 @@ export const metadata: Metadata = {
      detection on lets iOS Safari re-style arbitrary digit runs — the SSM
      company number, the spec figures — as if they were phone numbers too. */
   formatDetection: { telephone: false, address: false },
+  /* Google Search Console ownership. Read from the home page (`/`), which
+     this layout serves. */
+  verification: {
+    google: "bbUk0ZPuMKW-5k5yGNS6_W51R9gmD6KJMoAkQIZse2w",
+  },
 };
 
 /** themeColor is deprecated inside `metadata` as of Next 14; this is where it

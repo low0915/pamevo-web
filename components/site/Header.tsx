@@ -363,7 +363,7 @@ export function Header() {
               this has to stay in Chinese. */}
           <Link
             href={active === "ZH" ? "/zh" : "/"}
-            aria-label="MEVO Malaysia, home"
+            aria-label="PA Projects, home"
             onClick={replayHero}
           >
             {/* A plain `span` now. It was a `motion.span` carrying an inline

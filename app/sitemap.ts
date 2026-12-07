@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { SEO, SEO_ZH, SEO_BM, SITE } from "@/lib/content";
+import { GUIDES } from "@/lib/guides";
 import { PRODUCTS } from "@/lib/products";
 
 /**
@@ -16,16 +17,17 @@ import { PRODUCTS } from "@/lib/products";
  * of the same commit would differ.
  */
 const UPDATED = {
-  home: "2026-12-03",
-  products: "2026-08-27",
-  contact: "2026-08-27",
+  home: "2026-12-07",
+  products: "2026-12-07",
+  contact: "2026-12-07",
   privacy: "2026-08-27",
-  story: "2026-09-01",
+  story: "2026-12-07",
   vision: "2026-09-02",
   directors: "2026-09-03",
-  services: "2026-09-01",
+  services: "2026-12-07",
   projects: "2026-09-01",
-  productPages: "2026-11-26",
+  productPages: "2026-12-07",
+  guides: "2026-12-07",
 } as const;
 
 /**
@@ -110,6 +112,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...(images ? { images } : {}),
       }));
     }),
+
+    /* The four product guides. English only, no `alternates`: there are no
+       /bm or /zh guides yet. */
+    ...GUIDES.map((guide) => ({
+      url: `${SITE.url}${guide.seo.path}`,
+      lastModified: UPDATED.guides,
+      images: [asset(guide.hero.image.src)],
+    })),
 
     /* English only, and no `alternates`. See the note above. */
     ...PRODUCTS.map((product) => ({

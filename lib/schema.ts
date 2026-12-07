@@ -1,6 +1,9 @@
 import {
   ADDRESS,
   BACKGROUND,
+  FAQ,
+  FAQ_ZH,
+  FAQ_BM,
   FOOTER,
   HOURS,
   SEO,
@@ -8,6 +11,7 @@ import {
   SEO_BM,
   SITE,
 } from "./content";
+import { guideFor, guideProducts, type Guide } from "./guides";
 import { LOCALE_PREFIX, type Locale } from "./paths";
 import { describe, PRODUCTS, productTitle, type Product } from "./products";
 
@@ -182,7 +186,23 @@ const graph = (...nodes: object[]) => ({
     page is the one that ranks for "windows and doors Malaysia". Same `@id` as
     on /contact, so it is one business described twice, not two. */
 export function homeGraph(locale: Locale = "EN") {
-  return graph(organization(), website(locale), showroom());
+  return graph(organization(), website(locale), showroom(), faqPage(locale));
+}
+
+/** The home page's FAQ, read from the same copy the section prints, in the
+    page's own language, so the markup matches the visible answers. */
+function faqPage(locale: Locale) {
+  const items =
+    (locale === "ZH" ? FAQ_ZH.items : locale === "BM" ? FAQ_BM.items : undefined) ??
+    FAQ.items;
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 }
 
 /**
@@ -316,7 +336,53 @@ export function productGraph(product: Product, locale: Locale = "EN") {
     breadcrumbs([
       home(locale),
       { name: copy.products.title, url: `${SITE.url}${copy.products.path}` },
+      /* The product's guide, where it has one, as the page's visible
+         breadcrumb shows it. English only, like the guides. */
+      ...guideCrumb(product, locale),
       { name: product.title },
+    ]),
+  );
+}
+
+function guideCrumb(product: Product, locale: Locale) {
+  const guide = locale === "EN" ? guideFor(product) : undefined;
+  return guide
+    ? [{ name: guide.hero.eyebrow, url: `${SITE.url}${guide.seo.path}` }]
+    : [];
+}
+
+/**
+ * A product guide: its breadcrumb, the products it lists, and its FAQ.
+ *
+ * The ItemList points at the product pages themselves, which is what it could
+ * not do on /our-products before those pages existed. The FAQPage repeats the
+ * questions the page prints, word for word, as Google requires.
+ */
+export function guideGraph(guide: Guide) {
+  return graph(
+    {
+      "@type": "ItemList",
+      name: guide.range.heading,
+      numberOfItems: guide.range.products.length,
+      itemListElement: guideProducts(guide.range.products).map((product, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: product.title,
+        url: `${SITE.url}${SEO.products.path}/${product.slug}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: guide.faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+    breadcrumbs([
+      home("EN"),
+      { name: SEO.products.title, url: `${SITE.url}${SEO.products.path}` },
+      { name: guide.hero.eyebrow },
     ]),
   );
 }
