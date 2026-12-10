@@ -698,13 +698,11 @@ export const TESTIMONIALS = {
   googleLink: "See all on Google",
   /** PLACEHOLDER: swap for the Google Business profile's review link. */
   href: "https://www.google.com/maps/search/?api=1&query=PA%20Projects%20Marketing%20Sdn%20Bhd%20Shah%20Alam",
-  /* MUIZ IS THE ONLY REVIEW CONFIRMED AS A REAL GOOGLE REVIEW.
-     The five after it are PLACEHOLDERS supplied for the layout: names, ratings
-     and text were given by the client as sample copy, not taken from the
-     Google listing. Replace each with a real review (name as Google shows it,
-     text exactly as written, rating and date) before launch, and delete any
-     that cannot be matched to the listing. `when` is omitted until dates are
-     supplied; the card hides it when absent. */
+  /* Real Google reviews of the listing, copied by hand (December 2026): name
+     as Google shows it, text exactly as written, rating as given. Star-only
+     reviews with no text are left out, since a card needs words. `when` is
+     omitted on purpose: Google shows relative dates ("2 days ago"), which
+     would go stale in a static file; the card hides it when absent. */
   reviews: [
     {
       name: "Muiz",
@@ -712,29 +710,34 @@ export const TESTIMONIALS = {
       text: "Beautiful designs, premium quality, and great customer service! P.A. Projects × MEVO is definitely a great choice for modern windows and doors. Highly recommended! There have 15 years warranty",
     },
     {
-      name: "Jason Lim",
+      name: "Nadiah Jamil",
       stars: 5,
-      text: "Very happy with the aluminium doors and windows. Finishing looks neat and really suits our house. Overall puas hati, recommended!",
+      text: "A one stop centre for your doors and windows.. great services by the staff.. cool ambience.. the showroom that lets you see and experience the product yourself. Helps you to imagine the real product install in your house.. the staff is very friendly and informative too. explaining the technical details in which not many people can do.. Please order from them!!",
     },
     {
-      name: "Nur Aisyah",
+      name: "Ani Kutty",
       stars: 5,
-      text: "Good service! The team explained the options clearly, so easier for us to choose. Anyone looking for aluminium doors and windows can consider them 👍",
+      text: "Beautiful showroom with a wide variety of windows and doors. Good quality products, Friendly service. Highly recommended.",
     },
     {
-      name: "Tan Wei Ming",
+      name: "Lai Andy",
       stars: 5,
-      text: "Our new windows look cantik! Opens and closes smoothly, and the workmanship is kemas. Thank you to the team!",
+      text: "Good products, much difference compare with local aluminium windows and doors",
     },
     {
-      name: "Priya Nair",
+      name: "gganaga 0629",
       stars: 5,
-      text: "Senang deal with the team, and they answered our questions patiently. Happy with how the aluminium doors turned out. Recommended!",
+      text: "Good product & good quality. Customer service is also good",
     },
     {
-      name: "Muhammad Hakim",
+      name: "Dolly Wong",
       stars: 5,
-      text: "Nice work on our doors and windows. The whole house looks fresh and modern now. Overall a good experience, thank you!",
+      text: "Showroom very grand, service professional team 👍🏽👍🏽",
+    },
+    {
+      name: "nur annisa",
+      stars: 4,
+      text: "Best service & good product",
     },
   ] as Review[],
 };
@@ -3053,13 +3056,12 @@ export const FOOTER_BM: Partial<typeof FOOTER> = {
 /**
  * Cookie consent.
  *
- * The banner line is the client's own, and reads as the site's stated position
- * rather than as a description of the current build: no analytics or marketing
- * cookie is installed yet, and the categories below hold nothing. What is
+ * The banner line is the client's own, and reads as the site's stated position.
+ * Analytics holds Google Analytics; marketing holds nothing yet. What is
  * enforced regardless is the mechanism — a script in either category stays
  * inert until that category is allowed.
  *
- * When a tracker does land, list its cookies under `autoClear` and bump
+ * When a tracker lands, list its cookies under `autoClear` and bump
  * `REVISION` in components/site/CookieConsent.tsx, so everyone who has already
  * answered is asked again against what the categories then carry.
  *
@@ -3089,7 +3091,7 @@ export const CONSENT = {
     intro: {
       title: "How this site uses cookies",
       description:
-        "PA Projects sets no analytics or advertising cookies. The categories below exist so that if any are ever added, they stay switched off until you say otherwise.",
+        "PA Projects sets no advertising cookies. Analytics cookies are set only if you allow them, and stay switched off until you say otherwise.",
     },
     necessary: {
       title: "Strictly necessary",
@@ -3099,7 +3101,7 @@ export const CONSENT = {
     analytics: {
       title: "Analytics",
       description:
-        "Used to understand which pages are read and how, so the site can be improved. Nothing in this category runs unless you allow it.",
+        "Google Analytics, used to understand which pages are read and how, so the site can be improved. It sets <code>_ga</code> cookies, kept for up to 2 years. Nothing in this category runs unless you allow it.",
     },
     marketing: {
       title: "Marketing",

@@ -7,9 +7,18 @@ import { LEGACY_REDIRECTS } from "./lib/legacy-urls";
     scoped to dev rather than shipped. */
 const isDev = process.env.NODE_ENV === "development";
 
+/** Where the Google tag loads from and sends hits to (Google's documented CSP
+    hosts for GA4). */
+const GA_HOSTS = {
+  script: "https://*.googletagmanager.com",
+  beacon:
+    "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+};
+
 /**
- * The site is fully static and same-origin: no third-party scripts, no XHR, no
- * embeds. Every directive is therefore `'self'` unless a comment says why not.
+ * The site is static and same-origin apart from Google Analytics (started only
+ * after analytics consent, see components/site/CookieConsent.tsx) and the
+ * footer's map embed. Every directive is `'self'` unless a comment says why not.
  */
 const CSP = [
   "default-src 'self'",
@@ -23,24 +32,21 @@ const CSP = [
   // sink here for 'unsafe-inline' to widen. If a submission ever becomes
   // visible on the site, this trade needs revisiting.
   //
-  // The cookie plugin needs nothing here: it is bundled first-party and calls
-  // nowhere. A tracker would — when one is added, allowlist its host here and
-  // on connect-src and img-src (GA4: https://www.googletagmanager.com,
-  // https://*.google-analytics.com). Note that allowlisting is not the gate.
-  // The gate is `<script type="text/plain" data-category="...">` plus the
-  // plugin's opt-in mode; CSP only decides whether the script may load once
-  // consent has already let it off the leash.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // Google Analytics is allowlisted here and on connect-src and img-src. Note
+  // that allowlisting is not the gate: the gate is the cookie plugin's opt-in
+  // mode, which starts the tag only after analytics consent. CSP only decides
+  // whether the script may load once consent has let it off the leash.
+  `script-src 'self' 'unsafe-inline' ${GA_HOSTS.script}${isDev ? " 'unsafe-eval'" : ""}`,
   // 15 `style={{}}` props render as style attributes, which style-src-attr
   // rejects without this.
   "style-src 'self' 'unsafe-inline'",
   // `.grain` paints an inline data: SVG — see app/globals.css.
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${GA_HOSTS.beacon}`,
   // next/font self-hosts Geist; nothing is fetched from fonts.googleapis.com.
   "font-src 'self'",
   // public/hero-video.mp4, played by the hero.
   "media-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${GA_HOSTS.beacon}${isDev ? " ws:" : ""}`,
   // The footer's Google Maps embed (FOOTER.mapEmbed). Frames only; no Google
   // script runs on the page itself.
   "frame-src https://www.google.com https://maps.google.com",

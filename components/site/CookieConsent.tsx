@@ -11,7 +11,41 @@ import { Z } from "@/lib/z";
  * added, not when the wording is tidied. A change re-asks everyone who has
  * already answered, which is right for the first case and rude for the second.
  */
-const REVISION = 0;
+const REVISION = 1;
+
+/** Google Analytics 4 measurement ID (the Google tag). */
+const GA_ID = "G-1FN3QTM4Z4";
+
+/**
+ * The Google tag, started only once analytics consent is given.
+ *
+ * Injected from here rather than written into the layout as a gated
+ * `<script type="text/plain">`: React 19 hoists and dedupes `<script async
+ * src>` on its own terms, and a tag it had moved or preloaded would no longer
+ * be one the plugin controls. Starting it from the consent callbacks keeps the
+ * gate in one place. Client-side navigations are counted by GA4's enhanced
+ * measurement (browser history events), which is on by default.
+ */
+function startAnalytics() {
+  if (document.getElementById("ga-gtag")) return;
+  const w = window as unknown as {
+    dataLayer: unknown[];
+    gtag: (...args: unknown[]) => void;
+  };
+  w.dataLayer = w.dataLayer || [];
+  // gtag must push the `arguments` object itself, not an array copy of it.
+  w.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer.push(arguments);
+  };
+  w.gtag("js", new Date());
+  w.gtag("config", GA_ID);
+  const script = document.createElement("script");
+  script.id = "ga-gtag";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(script);
+}
 
 /** How long a choice stands before it is asked again. */
 const CONSENT_DAYS = 182;
@@ -71,12 +105,13 @@ const EN = {
 /**
  * Cookie consent, on vanilla-cookieconsent.
  *
- * The site sets no tracking cookies today. This is here so that the day one is
- * added it is already behind a choice rather than in front of one: a tracker
- * ships as `<script type="text/plain" data-category="analytics">`, inert until
- * the category it names is allowed, and the plugin swaps it for a live script
- * at that moment. Two things follow from how that works, and both are easy to
- * get wrong later:
+ * Google Analytics is the one tracker, and it sits behind this choice rather
+ * than in front of it: `startAnalytics` runs from the consent callbacks only
+ * once the analytics category is allowed. A further tracker can go the same
+ * way, or ship as `<script type="text/plain" data-category="analytics">`, inert
+ * until the category it names is allowed, which the plugin swaps for a live
+ * script at that moment. Two things follow from how that second route works,
+ * and both are easy to get wrong later:
  *
  *   - Gated scripts must live in app/layout.tsx. The plugin collects
  *     `script[data-category]` once, inside `run()`. One placed in a page would
@@ -146,10 +181,15 @@ export function CookieConsent() {
 
       categories: {
         necessary: { enabled: true, readOnly: true },
-        // Empty by design: nothing is measured yet. When a tracker lands, add
-        // its cookies under `autoClear` here, so that withdrawing consent
-        // deletes them rather than merely stopping the next one.
-        analytics: {},
+        // Google Analytics. Withdrawing consent deletes its `_ga*` cookies and
+        // reloads, so the tag already running is unloaded rather than merely
+        // left without its cookies.
+        analytics: {
+          autoClear: {
+            cookies: [{ name: /^_ga/ }],
+            reloadPage: true,
+          },
+        },
         marketing: {},
       },
 
@@ -165,6 +205,15 @@ export function CookieConsent() {
 
       // The autoplay reads a wheel or a swipe as "the reader has taken over".
       // A dialog opening is neither, so it is said in words instead.
+      // onConsent fires on every page load once a choice exists, and on the
+      // first choice; onChange covers a later switch from "no" to "yes".
+      onConsent: () => {
+        if (cc.acceptedCategory("analytics")) startAnalytics();
+      },
+      onChange: () => {
+        if (cc.acceptedCategory("analytics")) startAnalytics();
+      },
+
       onModalShow: holdAutoplay,
       onModalHide: releaseAutoplay,
     });
