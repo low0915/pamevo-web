@@ -61,9 +61,17 @@ function git(...args) {
 }
 
 // asset path -> the set of source files that ask for it
+/* The rename map: its keys are the OLD file names, kept only as redirect
+   sources and gone from public/ on purpose. Only its values, the files the
+   redirects land on, have to exist. */
+const RENAMES = join(ROOT, "lib", "image-renames.ts");
+const RENAME_TARGET = /:\s*"(\/[^"]+)"/g;
+
 const referenced = new Map();
 for (const file of sources(ROOT)) {
-  for (const [, asset] of readFileSync(file, "utf8").matchAll(ASSET)) {
+  const text = readFileSync(file, "utf8");
+  const matches = file === RENAMES ? text.matchAll(RENAME_TARGET) : text.matchAll(ASSET);
+  for (const [, asset] of matches) {
     if (!referenced.has(asset)) referenced.set(asset, new Set());
     referenced.get(asset).add(file.slice(ROOT.length + 1));
   }

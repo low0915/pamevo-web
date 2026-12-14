@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+import { PRODUCT_IMAGE_RENAMES } from "./lib/image-renames";
 import { LEGACY_REDIRECTS } from "./lib/legacy-urls";
 
 /** React's dev overlay compiles with `eval` and Turbopack hot-reloads over a
@@ -130,9 +131,17 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  /** The WordPress URLs this build inherits. See lib/legacy-urls.ts. */
+  /** The WordPress URLs this build inherits (lib/legacy-urls.ts), and the
+      product photos' old numbered file names (lib/image-renames.ts). */
   async redirects() {
-    return LEGACY_REDIRECTS;
+    return [
+      ...LEGACY_REDIRECTS,
+      ...Object.entries(PRODUCT_IMAGE_RENAMES).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
 };
 

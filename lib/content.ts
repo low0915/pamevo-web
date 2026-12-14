@@ -459,7 +459,7 @@ export const HERO = {
   /** The first slide's picture: the product in use, a full-height sliding
       door opened onto a terrace pool. Replaced the abstract chrome footage
       (/hero-video.mp4, still in public/), which showed no window or door. */
-  image: "/products/07.jpg",
+  image: "/products/dm112-aluminium-window-door-system-malaysia.jpg",
   alt: "A full-height aluminium sliding door opened from a living room onto a terrace pool, a fixed window panel beside it",
   /**
    * The page’s real <h1>. What is visible in that slot is the logo image, so
@@ -503,7 +503,7 @@ export const HERO = {
       body: "Window and door systems supplied, installed and serviced in Malaysia, tested for heat, sound, water and wind.",
       cta: "View Products",
       href: "/our-products",
-      image: "/products/05-1.jpg",
+      image: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg",
       alt: "A slimline panoramic sliding door framing a lake and mountains from a living room",
     },
     {
@@ -1094,8 +1094,8 @@ export const DOOR_COLLECTION = {
       tagline: "Sleek Design. Timeless Elegance.",
       description:
         "Modern aluminium interior doors for Malaysian homes, with slim frames, clean lines and elegant finishes.",
-      image: "/products/14.jpg",
-      alt: "Black-panelled room with a slim black-framed interior door with an arched glass grille",
+      image: "/products/dm16-french-interior-door-malaysia.jpg",
+      alt: "DM16 French interior door, slim arched-top frame with frosted glass panes, in a dark panelled room",
       href: "/our-products#interior",
     },
     {
@@ -1103,8 +1103,8 @@ export const DOOR_COLLECTION = {
       tagline: "A Grand Entrance. A Lasting Impression.",
       description:
         "Luxury double entrance doors for homes and commercial spaces in Malaysia, made for a grand first impression.",
-      image: "/products/17.jpg",
-      alt: "Dark double entry door with a bronze medallion handle under a columned porch",
+      image: "/products/fortune-deer-aluminium-entry-door-malaysia.jpg",
+      alt: "Fortune Deer aluminium entry door, dark double door with a large round bronze medallion handle, at a classical white villa",
       href: "/our-products#entrance",
     },
     {
@@ -1112,8 +1112,8 @@ export const DOOR_COLLECTION = {
       tagline: "Modern Simplicity. Beautiful Spaces.",
       description:
         "Aluminium-framed glass interior doors that let natural light through your home while keeping your privacy.",
-      image: "/products/13.jpg",
-      alt: "Black-framed arched French sliding doors in reeded glass closing off a kitchen",
+      image: "/products/dm16-french-interior-sliding-door-malaysia.jpg",
+      alt: "DM16 French interior sliding door with a black arched-top frame and reeded glass, closing off a kitchen from the living room",
       href: "/our-products#interior",
     },
     {
@@ -1121,8 +1121,8 @@ export const DOOR_COLLECTION = {
       tagline: "Open Wide. Seal Tight.",
       description:
         "Thermally broken aluminium casement windows that open wide and seal out Malaysian heat, rain and noise.",
-      image: "/products/01.jpg",
-      alt: "Living room with a tall dark-framed casement window opening onto a misty pine forest",
+      image: "/products/dm106-aluminium-casement-window-malaysia.jpg",
+      alt: "DM106 aluminium casement window with a dark frame in a living room, opening onto a misty pine forest",
       href: "/our-products#dm106-casement-window",
     },
     {
@@ -1130,8 +1130,8 @@ export const DOOR_COLLECTION = {
       tagline: "Slim Lines. Smooth Glide.",
       description:
         "Slim aluminium sliding windows with a smooth glide, double-hook lock and an optional insect screen.",
-      image: "/products/04.jpg",
-      alt: "Pale living room with a wide sliding window, half of it covered by an insect screen, looking onto a forested hillside",
+      image: "/products/dm132-aluminium-sliding-window-malaysia.jpg",
+      alt: "DM132 aluminium sliding window with an insect screen over half the opening, in a pale living room facing a forested hillside",
       href: "/our-products#dm132-sliding-window",
     },
   ] as {
@@ -1181,13 +1181,13 @@ export type UspMedia = { image: string; alt: string; video?: string };
 export const CORE_USP_MEDIA: UspMedia[] = [
   { image: "/engineering/acoustic.jpg", alt: "A quiet, softly lit living room beside a large glazed door" },
   { image: "/engineering/thermal.jpg", alt: "Glazed office towers at dusk seen from above, their windows lit" },
-  { image: "/products/05-2.jpg", alt: "Cutaway of a thermally broken aluminium profile, its insulation strip and seals" },
+  { image: "/products/dm27-panoramic-door-floor-track-cutaway.jpg", alt: "Cutaway of a thermally broken aluminium profile, its insulation strip and seals" },
   { image: "/engineering/water-3.jpg", alt: "Heavy rain running in sheets down a pane of glass" },
-  { image: "/products/15.jpg", alt: "Sunlight through full-height sliding doors onto a pale living room" },
-  { image: "/products/18.jpg", alt: "A dark aluminium entry door set into a white facade" },
-  { image: "/products/05-1.jpg", alt: "A slimline panoramic sliding door framing a lake and mountains" },
-  { image: "/products/12.jpg", alt: "A living room opening onto a forest through full-height sliding doors" },
-  { image: "/products/06.jpg", alt: "A bright bathroom with a freestanding tub beside floor-to-ceiling glass" },
+  { image: "/products/dm10-interior-sliding-door-malaysia.jpg", alt: "Sunlight through full-height sliding doors onto a pale living room" },
+  { image: "/products/chasing-light-aluminium-entry-door-malaysia.jpg", alt: "A dark aluminium entry door set into a white facade" },
+  { image: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg", alt: "A slimline panoramic sliding door framing a lake and mountains" },
+  { image: "/products/dm30-75-aluminium-sliding-door-malaysia.jpg", alt: "A living room opening onto a forest through full-height sliding doors" },
+  { image: "/products/dm15-slimline-aluminium-panoramic-window-malaysia.jpg", alt: "A bright bathroom with a freestanding tub beside floor-to-ceiling glass" },
   { image: "/services/04.jpg", alt: "An installer fixing a window frame in place with a cordless drill" },
 ];
 
@@ -1769,7 +1769,7 @@ export const SHOWROOM_SLIDE_ZH: Partial<typeof SHOWROOM_SLIDE> = {
     lede are CONTACT.banner's, per locale; this is what that copy lacked. */
 export const CONTACT_HERO = {
   eyebrow: "Contact Us",
-  image: "/products/12.jpg",
+  image: "/products/dm30-75-aluminium-sliding-door-malaysia.jpg",
   alt: "A living room opening onto a forest and mountains through a run of full-height aluminium sliding doors",
 };
 
@@ -2577,24 +2577,24 @@ export const MATERIALS = {
         {
           name: "Insulated Glass",
           body: "Two panes sealed around a black aluminium spacer, such as the 5mm + 20A + 5mm units of the DM122/132, for insulation against heat and sound.",
-          image: "/products/10.jpg",
+          image: "/products/dm122-132-aluminium-side-pressure-sliding-window-malaysia.jpg",
           product: "dm122-132-side-pressure-sliding-window",
         },
         {
           name: "Reeded Glass",
           body: "Fluted glass that lets light through while softening the view, for interior doors where privacy matters.",
-          image: "/products/13.jpg",
+          image: "/products/dm16-french-interior-sliding-door-malaysia.jpg",
           product: "dm16-french-interior-sliding-door",
         },
         {
           name: "Low-E Glass",
           body: "Premium-grade coated glass for intense sun: Low-E thermal insulation, sun protection and UV resistance, where ordinary glass absorbs heat and glares.",
-          image: "/products/06.jpg",
+          image: "/products/dm15-slimline-aluminium-panoramic-window-malaysia.jpg",
         },
         {
           name: "Laminated Insulated Glass",
           body: "Laminated, double-glazed units for superior sound insulation, sealed on three layers around the sash.",
-          image: "/products/01.jpg",
+          image: "/products/dm106-aluminium-casement-window-malaysia.jpg",
         },
       ],
     },
@@ -2641,49 +2641,49 @@ export const MATERIALS = {
         {
           name: "ROTO",
           body: "German hardware, including the lift-and-slide system on MEVO's large sliding doors.",
-          image: "/products/12.jpg",
+          image: "/products/dm30-75-aluminium-sliding-door-malaysia.jpg",
           product: "dm30-75-sliding-door",
         },
         {
           name: "HOPPE",
           body: "German handles, fitted across MEVO's casement and fixed window systems.",
-          image: "/products/01.jpg",
+          image: "/products/dm106-aluminium-casement-window-malaysia.jpg",
           product: "dm106-casement-window",
         },
         {
           name: "KESENBERG",
           body: "German hardware for MEVO's bifold doors, on high-load double-row rollers.",
-          image: "/products/11.png",
+          image: "/products/dm80-aluminium-bifold-door-malaysia.png",
           product: "dm80-bifold-door",
         },
         {
           name: "Wehag",
           body: "German hardware for awning windows, with 30° micro-ventilation.",
-          image: "/products/08.jpg",
+          image: "/products/dm122-aluminium-awning-window-malaysia.jpg",
           product: "dm122-awning-window",
         },
         {
           name: "Hörmann",
           body: "German anti-theft hook locks on the slimline panoramic door.",
-          image: "/products/05-1.jpg",
+          image: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg",
           product: "dm27-slimline-panoramic-door",
         },
         {
           name: "VBH",
           body: "German hardware handles, with Mtuosi, on the DM112 window and door system.",
-          image: "/products/07.jpg",
+          image: "/products/dm112-aluminium-window-door-system-malaysia.jpg",
           product: "dm112-windowdoor-system",
         },
         {
           name: "OPK",
           body: "The Perfect System multi-linkage hardware behind MEVO's ultra-slim interior sliding doors.",
-          image: "/products/15.jpg",
+          image: "/products/dm10-interior-sliding-door-malaysia.jpg",
           product: "dm10-interior-sliding-door",
         },
         {
           name: "HYUNDAI",
           body: "The South Korean motorised system on the slimline panoramic door.",
-          image: "/products/05-1.jpg",
+          image: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg",
           product: "dm27-slimline-panoramic-door",
         },
       ],
@@ -2773,12 +2773,12 @@ export const PROJECTS = {
       Intrinsic pixel sizes are carried so the lightbox frame can be the
       picture's own shape rather than a box it sits letterboxed inside. */
   images: [
-    { src: "/products/01.jpg", label: "Casement Window", alt: "Living room with a tall dark-framed casement window opening onto a misty pine forest", width: 2560, height: 1706 },
-    { src: "/products/03.jpg", label: "Sunroom", alt: "Freestanding glass sunroom with a dark aluminium gable frame, standing on lit stone steps in an evening garden", width: 2560, height: 1792 },
-    { src: "/products/05-1.jpg", label: "Slimline Panoramic Door", alt: "Minimal lounge with a full-height two-panel panoramic door opening onto a lake ringed by mountains", width: 2560, height: 1844 },
-    { src: "/products/07.jpg", label: "Window & Door System", alt: "Poolside living room with a combined door and window system, a screened side panel and a small opening casement", width: 2560, height: 1785 },
-    { src: "/products/15.jpg", label: "Interior Sliding Door", alt: "Pale seaside room with an ultra-slim four-panel sliding door framing a rocky shore", width: 2048, height: 1536 },
-    { src: "/products/18.jpg", label: "Chasing Light Entry Door", alt: "Modern white house entrance with a ribbed charcoal entry door, a slim sidelight and a lit wall sconce", width: 2560, height: 1920 },
+    { src: "/products/dm106-aluminium-casement-window-malaysia.jpg", label: "Casement Window", alt: "DM106 aluminium casement window with a dark frame in a living room, opening onto a misty pine forest", width: 2560, height: 1706 },
+    { src: "/products/dm126-aluminium-sunroom-malaysia.jpg", label: "Sunroom", alt: "DM126 aluminium sunroom with a dark gable frame and full glass walls, on lit stone steps in an evening garden", width: 2560, height: 1792 },
+    { src: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg", label: "Slimline Panoramic Door", alt: "DM27 slimline aluminium panoramic door, two full-height panels opening from a minimal lounge onto a mountain lake", width: 2560, height: 1844 },
+    { src: "/products/dm112-aluminium-window-door-system-malaysia.jpg", label: "Window & Door System", alt: "DM112 aluminium window and door system in a poolside living room, with a screened side panel and a small opening casement", width: 2560, height: 1785 },
+    { src: "/products/dm10-interior-sliding-door-malaysia.jpg", label: "Interior Sliding Door", alt: "DM10 interior sliding door, four ultra-slim panels in a pale seaside room framing a rocky shore", width: 2048, height: 1536 },
+    { src: "/products/chasing-light-aluminium-entry-door-malaysia.jpg", label: "Chasing Light Entry Door", alt: "Chasing Light aluminium entry door, ribbed charcoal finish with a slim sidelight, at a modern white house entrance", width: 2560, height: 1920 },
   ],
 };
 
@@ -2830,29 +2830,29 @@ const MODEL_CODE = /^DM[\d/]+(?:Pro)?\s+/i;
 /** Intrinsic size of each file in `public/products/`, keyed by `src`. Read off
     the files rather than guessed: see the note above. */
 const PRODUCT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
-  "/products/01.jpg": { width: 2560, height: 1706 },
-  "/products/02.png": { width: 2000, height: 1500 },
-  "/products/03.jpg": { width: 2560, height: 1792 },
-  "/products/04.jpg": { width: 2560, height: 1701 },
-  "/products/05-1.jpg": { width: 2560, height: 1844 },
-  "/products/05-2.jpg": { width: 2560, height: 1452 },
-  "/products/06.jpg": { width: 1920, height: 985 },
-  "/products/07.jpg": { width: 2560, height: 1785 },
-  "/products/08.jpg": { width: 2560, height: 1707 },
-  "/products/09.jpg": { width: 2560, height: 1536 },
-  "/products/10.jpg": { width: 2560, height: 1383 },
-  "/products/11.png": { width: 854, height: 678 },
-  "/products/12.jpg": { width: 2560, height: 1343 },
-  "/products/13.jpg": { width: 2560, height: 1425 },
-  "/products/14.jpg": { width: 2560, height: 2560 },
-  "/products/15.jpg": { width: 2048, height: 1536 },
-  "/products/16-1.jpeg": { width: 2560, height: 1728 },
-  "/products/16-2.jpeg": { width: 2560, height: 1360 },
-  "/products/16-3.jpeg": { width: 2560, height: 1738 },
-  "/products/17.jpg": { width: 2560, height: 1957 },
-  "/products/18.jpg": { width: 2560, height: 1920 },
-  "/products/19.jpg": { width: 2560, height: 2560 },
-  "/products/20.jpg": { width: 2560, height: 2249 },
+  "/products/dm106-aluminium-casement-window-malaysia.jpg": { width: 2560, height: 1706 },
+  "/products/dm1288-aluminium-fixed-window-malaysia.png": { width: 2000, height: 1500 },
+  "/products/dm126-aluminium-sunroom-malaysia.jpg": { width: 2560, height: 1792 },
+  "/products/dm132-aluminium-sliding-window-malaysia.jpg": { width: 2560, height: 1701 },
+  "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg": { width: 2560, height: 1844 },
+  "/products/dm27-panoramic-door-floor-track-cutaway.jpg": { width: 2560, height: 1452 },
+  "/products/dm15-slimline-aluminium-panoramic-window-malaysia.jpg": { width: 1920, height: 985 },
+  "/products/dm112-aluminium-window-door-system-malaysia.jpg": { width: 2560, height: 1785 },
+  "/products/dm122-aluminium-awning-window-malaysia.jpg": { width: 2560, height: 1707 },
+  "/products/dm105-aluminium-awning-window-malaysia.jpg": { width: 2560, height: 1536 },
+  "/products/dm122-132-aluminium-side-pressure-sliding-window-malaysia.jpg": { width: 2560, height: 1383 },
+  "/products/dm80-aluminium-bifold-door-malaysia.png": { width: 854, height: 678 },
+  "/products/dm30-75-aluminium-sliding-door-malaysia.jpg": { width: 2560, height: 1343 },
+  "/products/dm16-french-interior-sliding-door-malaysia.jpg": { width: 2560, height: 1425 },
+  "/products/dm16-french-interior-door-malaysia.jpg": { width: 2560, height: 2560 },
+  "/products/dm10-interior-sliding-door-malaysia.jpg": { width: 2048, height: 1536 },
+  "/products/aluminium-clad-wood-casement-window-malaysia.jpeg": { width: 2560, height: 1728 },
+  "/products/aluminium-clad-wood-sliding-door-malaysia.jpeg": { width: 2560, height: 1360 },
+  "/products/aluminium-clad-wood-swing-door-malaysia.jpeg": { width: 2560, height: 1738 },
+  "/products/fortune-deer-aluminium-entry-door-malaysia.jpg": { width: 2560, height: 1957 },
+  "/products/chasing-light-aluminium-entry-door-malaysia.jpg": { width: 2560, height: 1920 },
+  "/products/bamboo-rhyme-aluminium-entry-door-malaysia.jpg": { width: 2560, height: 2560 },
+  "/products/ruyudeshui-aluminium-entry-door-malaysia.jpg": { width: 2560, height: 2249 },
 };
 
 /** The fallback shape for a photograph added to the catalogue without a size
@@ -3299,7 +3299,7 @@ export const PRODUCTS_PAGE = {
   /** The hero's headline (PageHero), under `heading` as its eyebrow: the
       home hero's Our Products slide, one phrase to a line. */
   headline: ["Quality You Can See.", "Performance You Can Trust."],
-  heroImage: "/products/15.jpg",
+  heroImage: "/products/dm10-interior-sliding-door-malaysia.jpg",
   heroAlt: "A run of full-height aluminium sliding doors opening a living room onto a rocky shore and the sea",
   /** The banner's one paragraph, under the heading.
 

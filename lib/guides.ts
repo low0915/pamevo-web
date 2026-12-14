@@ -80,7 +80,7 @@ export const GUIDES: Guide[] = [
       body: "Casement, sliding, awning, fixed and slimline panoramic windows, built for heavy rain, strong sun and city noise, and supplied and installed by PA Projects.",
       cta: "See the window systems",
       image: {
-        src: "/products/06.jpg",
+        src: "/products/dm15-slimline-aluminium-panoramic-window-malaysia.jpg",
         alt: "Open bathroom with a freestanding tub beside a slimline panoramic sliding window looking over a coastal town",
       },
     },
@@ -181,7 +181,7 @@ export const GUIDES: Guide[] = [
       body: "Sliding, lift-and-slide, bifold and slimline panoramic doors that open a home to the garden, the pool or the balcony, supplied and installed by PA Projects.",
       cta: "See the door systems",
       image: {
-        src: "/products/05-1.jpg",
+        src: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg",
         alt: "Minimal lounge with a full-height two-panel panoramic door opening onto a lake ringed by mountains",
       },
     },
@@ -271,7 +271,7 @@ export const GUIDES: Guide[] = [
       body: "Main doors in carved and textured aluminium, with flame-retardant cores and weather-resistant finishes, supplied and installed by PA Projects.",
       cta: "See the entrance doors",
       image: {
-        src: "/products/18.jpg",
+        src: "/products/chasing-light-aluminium-entry-door-malaysia.jpg",
         alt: "Modern white house entrance with a ribbed charcoal entry door, a slim sidelight and a lit wall sconce",
       },
     },
@@ -361,7 +361,7 @@ export const GUIDES: Guide[] = [
       body: "Glass rooms and extensions on a 3.0mm aluminium frame, planned, supplied and installed by PA Projects.",
       cta: "See the sunroom systems",
       image: {
-        src: "/products/03.jpg",
+        src: "/products/dm126-aluminium-sunroom-malaysia.jpg",
         alt: "Freestanding glass sunroom with a dark aluminium gable frame, standing on lit stone steps in an evening garden",
       },
     },

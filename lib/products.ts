@@ -99,8 +99,8 @@ export const PRODUCTS: Product[] = [
       "The DM106 is a thermally broken aluminium casement window built on a 46.6mm topological heat insulation strip, with frame and sash profiles up to 1.8mm. A one-piece welded equal-pressure seal strip runs the perimeter unbroken, and the vertical isothermal line design keeps the temperature gradient consistent across the profile — the combination that holds heat out in a tropical climate without giving up the slim sightline. Hardware is ROTO, HOPPE or MEVO's own.",
     images: [
       {
-        src: "/products/01.jpg",
-        alt: "Living room with a tall dark-framed casement window opening onto a misty pine forest",
+        src: "/products/dm106-aluminium-casement-window-malaysia.jpg",
+        alt: "DM106 aluminium casement window with a dark frame in a living room, opening onto a misty pine forest",
       },
     ],
     groups: [
@@ -145,8 +145,8 @@ export const PRODUCTS: Product[] = [
     category: "Windows Systems",
     images: [
       {
-        src: "/products/02.png",
-        alt: "Double-height room glazed floor to ceiling onto a snow-capped mountain range, with one narrow opening vent and an insect screen",
+        src: "/products/dm1288-aluminium-fixed-window-malaysia.png",
+        alt: "DM1288 aluminium fixed window glazing a double-height room floor to ceiling, with one narrow opening vent and insect screen, facing snow-capped mountains",
       },
     ],
     groups: [
@@ -191,8 +191,8 @@ export const PRODUCTS: Product[] = [
     category: "Sunroom & Special Systems",
     images: [
       {
-        src: "/products/03.jpg",
-        alt: "Freestanding glass sunroom with a dark aluminium gable frame, standing on lit stone steps in an evening garden",
+        src: "/products/dm126-aluminium-sunroom-malaysia.jpg",
+        alt: "DM126 aluminium sunroom with a dark gable frame and full glass walls, on lit stone steps in an evening garden",
       },
     ],
     groups: [
@@ -225,8 +225,8 @@ export const PRODUCTS: Product[] = [
     category: "Windows Systems",
     images: [
       {
-        src: "/products/04.jpg",
-        alt: "Pale living room with a wide sliding window, half of it covered by an insect screen, looking onto a forested hillside",
+        src: "/products/dm132-aluminium-sliding-window-malaysia.jpg",
+        alt: "DM132 aluminium sliding window with an insect screen over half the opening, in a pale living room facing a forested hillside",
       },
     ],
     groups: [
@@ -279,12 +279,12 @@ export const PRODUCTS: Product[] = [
     category: "Door Systems",
     images: [
       {
-        src: "/products/05-1.jpg",
-        alt: "Minimal lounge with a full-height two-panel panoramic door opening onto a lake ringed by mountains",
+        src: "/products/dm27-slimline-aluminium-panoramic-door-malaysia.jpg",
+        alt: "DM27 slimline aluminium panoramic door, two full-height panels opening from a minimal lounge onto a mountain lake",
       },
       {
-        src: "/products/05-2.jpg",
-        alt: "Cutaway render of the door's recessed floor track, showing the roller carriage and the drainage channel beside it",
+        src: "/products/dm27-panoramic-door-floor-track-cutaway.jpg",
+        alt: "DM27 slimline panoramic door cutaway render: recessed aluminium floor track with roller carriage and drainage channel",
       },
     ],
     groups: [
@@ -326,8 +326,8 @@ export const PRODUCTS: Product[] = [
     category: "Windows Systems",
     images: [
       {
-        src: "/products/06.jpg",
-        alt: "Open bathroom with a freestanding tub beside a slimline panoramic sliding window looking over a coastal town",
+        src: "/products/dm15-slimline-aluminium-panoramic-window-malaysia.jpg",
+        alt: "DM15 slimline aluminium panoramic window beside a freestanding bathtub, looking over a coastal town",
       },
     ],
     groups: [
@@ -365,8 +365,8 @@ export const PRODUCTS: Product[] = [
     category: "Door Systems",
     images: [
       {
-        src: "/products/07.jpg",
-        alt: "Poolside living room with a combined door and window system, a screened side panel and a small opening casement",
+        src: "/products/dm112-aluminium-window-door-system-malaysia.jpg",
+        alt: "DM112 aluminium window and door system in a poolside living room, with a screened side panel and a small opening casement",
       },
     ],
     groups: [
@@ -404,8 +404,8 @@ export const PRODUCTS: Product[] = [
     category: "Windows Systems",
     images: [
       {
-        src: "/products/08.jpg",
-        alt: "Quiet living room with a large picture window and a narrow side awning vent over a misty lake",
+        src: "/products/dm122-aluminium-awning-window-malaysia.jpg",
+        alt: "DM122 aluminium awning window: large picture pane with a narrow side awning vent, in a living room over a misty lake",
       },
     ],
     groups: [
@@ -443,8 +443,8 @@ export const PRODUCTS: Product[] = [
     category: "Windows Systems",
     images: [
       {
-        src: "/products/09.jpg",
-        alt: "Kitchen with a side awning window and insect screen above the counter, opening onto tropical planting",
+        src: "/products/dm105-aluminium-awning-window-malaysia.jpg",
+        alt: "DM105 aluminium awning window with insect screen above a kitchen counter, opening onto tropical planting",
       },
     ],
     groups: [
@@ -492,8 +492,8 @@ export const PRODUCTS: Product[] = [
     category: "Windows Systems",
     images: [
       {
-        src: "/products/10.jpg",
-        alt: "Coastal living room with a full-height sliding window looking straight out to open sea",
+        src: "/products/dm122-132-aluminium-side-pressure-sliding-window-malaysia.jpg",
+        alt: "DM122/132 aluminium side pressure sliding window, full height, in a coastal living room facing the open sea",
       },
     ],
     groups: [
@@ -535,8 +535,8 @@ export const PRODUCTS: Product[] = [
     category: "Door Systems",
     images: [
       {
-        src: "/products/11.png",
-        alt: "Six-panel grey bifold door folded shut across an interior opening, with sitting rooms visible through the glass",
+        src: "/products/dm80-aluminium-bifold-door-malaysia.png",
+        alt: "DM80 aluminium bifold door, six grey panels folded shut across an interior opening, sitting rooms visible through the glass",
       },
     ],
     groups: [
@@ -567,8 +567,8 @@ export const PRODUCTS: Product[] = [
     category: "Door Systems",
     images: [
       {
-        src: "/products/12.jpg",
-        alt: "Wide open-plan living room with a four-panel sliding door onto pine forest and distant mountains",
+        src: "/products/dm30-75-aluminium-sliding-door-malaysia.jpg",
+        alt: "DM30/75 aluminium sliding door, four panels across an open-plan living room facing pine forest and distant mountains",
       },
     ],
     groups: [
@@ -594,8 +594,8 @@ export const PRODUCTS: Product[] = [
     category: "Interior Door Systems",
     images: [
       {
-        src: "/products/13.jpg",
-        alt: "Living room with a black-framed arched-top French sliding door in reeded glass, closing off a kitchen",
+        src: "/products/dm16-french-interior-sliding-door-malaysia.jpg",
+        alt: "DM16 French interior sliding door with a black arched-top frame and reeded glass, closing off a kitchen from the living room",
       },
     ],
     groups: [
@@ -620,8 +620,8 @@ export const PRODUCTS: Product[] = [
     category: "Interior Door Systems",
     images: [
       {
-        src: "/products/14.jpg",
-        alt: "Dark panelled interior with a slim arched-top French door glazed in frosted panes",
+        src: "/products/dm16-french-interior-door-malaysia.jpg",
+        alt: "DM16 French interior door, slim arched-top frame with frosted glass panes, in a dark panelled room",
       },
     ],
     groups: [
@@ -647,8 +647,8 @@ export const PRODUCTS: Product[] = [
     category: "Interior Door Systems",
     images: [
       {
-        src: "/products/15.jpg",
-        alt: "Pale seaside room with an ultra-slim four-panel sliding door framing a rocky shore",
+        src: "/products/dm10-interior-sliding-door-malaysia.jpg",
+        alt: "DM10 interior sliding door, four ultra-slim panels in a pale seaside room framing a rocky shore",
       },
     ],
     groups: [
@@ -682,16 +682,16 @@ export const PRODUCTS: Product[] = [
     category: "Sunroom & Special Systems",
     images: [
       {
-        src: "/products/16-1.jpeg",
-        alt: "Bedroom with aluminium-clad wood casement windows, one sash tilted open, above a misty mountain valley",
+        src: "/products/aluminium-clad-wood-casement-window-malaysia.jpeg",
+        alt: "Aluminium-clad wood casement windows in a bedroom, one sash tilted open, above a misty mountain valley",
       },
       {
-        src: "/products/16-2.jpeg",
-        alt: "Double-height living room with an aluminium-clad wood sliding door and screen onto a balcony above a valley",
+        src: "/products/aluminium-clad-wood-sliding-door-malaysia.jpeg",
+        alt: "Aluminium-clad wood sliding door with screen in a double-height living room, opening onto a balcony above a valley",
       },
       {
-        src: "/products/16-3.jpeg",
-        alt: "Living room with a wide aluminium-clad wood swing door opening onto a landscaped courtyard",
+        src: "/products/aluminium-clad-wood-swing-door-malaysia.jpeg",
+        alt: "Aluminium-clad wood swing door, wide and open from a living room onto a landscaped courtyard",
       },
     ],
     groups: [
@@ -716,8 +716,8 @@ export const PRODUCTS: Product[] = [
     category: "Entrance Door Systems",
     images: [
       {
-        src: "/products/17.jpg",
-        alt: "Classical white villa entrance with a dark double entry door carrying a large round bronze medallion handle",
+        src: "/products/fortune-deer-aluminium-entry-door-malaysia.jpg",
+        alt: "Fortune Deer aluminium entry door, dark double door with a large round bronze medallion handle, at a classical white villa",
       },
     ],
     groups: [
@@ -751,8 +751,8 @@ export const PRODUCTS: Product[] = [
     category: "Entrance Door Systems",
     images: [
       {
-        src: "/products/18.jpg",
-        alt: "Modern white house entrance with a ribbed charcoal entry door, a slim sidelight and a lit wall sconce",
+        src: "/products/chasing-light-aluminium-entry-door-malaysia.jpg",
+        alt: "Chasing Light aluminium entry door, ribbed charcoal finish with a slim sidelight, at a modern white house entrance",
       },
     ],
     groups: [
@@ -782,8 +782,8 @@ export const PRODUCTS: Product[] = [
     category: "Entrance Door Systems",
     images: [
       {
-        src: "/products/19.jpg",
-        alt: "Sage-green panelled entry door with a fanlight above it, set in a white classical porch",
+        src: "/products/bamboo-rhyme-aluminium-entry-door-malaysia.jpg",
+        alt: "Bamboo Rhyme aluminium entry door, sage-green panels with a fanlight above, in a white classical porch",
       },
     ],
     groups: [
@@ -809,8 +809,8 @@ export const PRODUCTS: Product[] = [
     category: "Entrance Door Systems",
     images: [
       {
-        src: "/products/20.jpg",
-        alt: "Bronze double entry door carved in concentric rings around a gold koi medallion, at a modern white house at dusk",
+        src: "/products/ruyudeshui-aluminium-entry-door-malaysia.jpg",
+        alt: "RUYUDESHUI aluminium entry door, bronze double door carved in concentric rings around a gold koi medallion, at a modern house at dusk",
       },
     ],
     groups: [
