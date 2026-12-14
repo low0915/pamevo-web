@@ -93,6 +93,17 @@ const nextConfig: NextConfig = {
      * that is paid once rather than on a loop.
      */
     minimumCacheTTL: 2678400,
+
+    /**
+     * Show optimised images in the browser rather than download them.
+     *
+     * Next 15+ defaults to `attachment`, so "Open image in new tab" on any
+     * photo downloaded an .avif file instead of displaying it. That default
+     * exists to stop scripts embedded in SVGs from running; it only matters
+     * with `dangerouslyAllowSVG`, which this config does not set, so `inline`
+     * costs nothing here. Turn SVG on and this has to go back to `attachment`.
+     */
+    contentDispositionType: "inline",
   },
 
   async headers() {
