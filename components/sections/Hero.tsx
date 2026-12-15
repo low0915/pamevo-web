@@ -89,7 +89,17 @@ export function Hero() {
         },
         ...hero.slides.map((slide) => ({
           key: slide.href,
-          media: (
+          media:
+            "video" in slide && slide.video
+              ? (play: boolean) => (
+                  <HeroVideo
+                    src={slide.video}
+                    poster={slide.image}
+                    label={slide.alt}
+                    play={play}
+                  />
+                )
+              : (
             <Image
               src={slide.image}
               alt={slide.alt}
@@ -128,10 +138,68 @@ export function Hero() {
   );
 }
 
+/**
+ * A slide's background video: muted, looping, and playing ONLY while its slide
+ * is the one showing.
+ *
+ * Every slide is mounted at once and crossfaded on opacity, so a plain
+ * `autoPlay` would download and decode the video behind slide 1 on every visit
+ * to the home page, for a slide most readers reach seven seconds later if at
+ * all. `preload="none"` until it is first shown, so the poster is all that
+ * loads up front; after that it plays when shown and pauses when hidden.
+ *
+ * `play` is false under reduced motion as well (see HeroCarousel), which leaves
+ * the poster standing as a still.
+ */
+function HeroVideo({
+  src,
+  poster,
+  label,
+  play,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  play: boolean;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (play) {
+      // play() fetches the file itself, `preload="none"` notwithstanding.
+      // A rejected play() (a browser that refuses autoplay, say) leaves the
+      // poster up, which is the right fallback; there is nothing to report.
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [play]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={label}
+      muted
+      loop
+      playsInline
+      preload="none"
+      disablePictureInPicture
+      draggable={false}
+      className="graded-hero absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
+
 export type HeroSlide = {
   key: string;
-  /** The background: an image, filling the slide. The scrim goes over it. */
-  media: ReactNode;
+  /** The background, filling the slide; the scrim goes over it. Either the
+      element itself, or a function of whether it should be playing, for media
+      that moves (see HeroVideo). */
+  media: ReactNode | ((play: boolean) => ReactNode);
   /** The text block, set left on the site gutter (centred on a phone). */
   content: ReactNode;
 };
@@ -246,7 +314,9 @@ export function HeroCarousel({
 
       {slides.map((slide, i) => (
         <Slide key={slide.key} active={index === i} label={`${i + 1} / ${count}`}>
-          {slide.media}
+          {typeof slide.media === "function"
+            ? slide.media(index === i && !reduced)
+            : slide.media}
           <Scrim mobile="foot" />
           <SlideBody active={index === i} dragX={dragX} leaveX={leaveX}>
             {slide.content}

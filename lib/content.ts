@@ -512,8 +512,12 @@ export const HERO = {
       body: "Smelted, extruded and anodised in Malaysia by P.A. Group: 3,800 tonnes of profile every month.",
       cta: "About Us",
       href: "/our-profile",
-      image: "/pa mevo_up.png",
-      alt: "The PA Projects showroom and office lit at dusk",
+      /* Plays, muted and looping, only while this slide is showing; the
+         poster (its first second) stands in before then and for readers who
+         ask for reduced motion. See HeroVideo in Hero.tsx. */
+      video: "/pa-projects-profile.mp4",
+      image: "/pa-projects-profile-poster.jpg",
+      alt: "The PA Projects showroom in Shah Alam, its glass entrance under the company sign",
     },
     {
       eyebrow: "Services & Features",
@@ -525,17 +529,6 @@ export const HERO = {
       /* Nudged right, clear of the text on the left. See Hero.tsx. */
       shift: { x: 6 },
       alt: "A MEVO team member in a branded polo opening a glass door into the showroom",
-    },
-    {
-      eyebrow: "Support",
-      title: "Here when you need us.",
-      body: "Questions, site visits, servicing and after-sales: talk to our team in Shah Alam.",
-      cta: "Contact Us",
-      href: "/contact",
-      image: "/support.jpeg",
-      /* Nudged up, so the head sits higher in the frame. See Hero.tsx. */
-      shift: { y: -6 },
-      alt: "A MEVO team member opening a tall dark-framed window onto the street outside",
     },
   ],
 };
