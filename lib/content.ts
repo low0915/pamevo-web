@@ -515,8 +515,8 @@ export const HERO = {
       /* Plays, muted and looping, only while this slide is showing; the
          poster (its first second) stands in before then and for readers who
          ask for reduced motion. See HeroVideo in Hero.tsx. */
-      video: "/pa-projects-profile.mp4",
-      image: "/pa-projects-profile-poster.jpg",
+      video: "/pa-projects-showroom.mp4",
+      image: "/pa-projects-showroom-poster.jpg",
       alt: "The PA Projects showroom in Shah Alam, its glass entrance under the company sign",
     },
     {

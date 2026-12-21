@@ -4,13 +4,21 @@ import {
   Fragment,
   useCallback,
   useEffect,
+  useImperativeHandle,
   useRef,
   useState,
   type ReactNode,
+  type Ref,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
+import {
+  ArrowRight,
+  CaretLeftIcon,
+  CaretRightIcon,
+  PlayIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import { siWhatsapp } from "simple-icons";
 import { HERO, HERO_ZH, HERO_BM, WHATSAPP } from "@/lib/content";
 import { localePath, useCopy, useLocale } from "@/lib/locale";
@@ -89,6 +97,10 @@ export function Hero() {
         },
         ...hero.slides.map((slide) => ({
           key: slide.href,
+          watch:
+            "video" in slide && slide.video
+              ? { src: slide.video, poster: slide.image, label: slide.alt }
+              : undefined,
           media:
             "video" in slide && slide.video
               ? (play: boolean) => (
@@ -140,7 +152,8 @@ export function Hero() {
 
 /**
  * A slide's background video: muted, looping, and playing ONLY while its slide
- * is the one showing.
+ * is the one showing. The file has sound, for the full-screen player (see
+ * VideoPlayer); here `muted` keeps it silent, and lets it start on its own.
  *
  * Every slide is mounted at once and crossfaded on opacity, so a plain
  * `autoPlay` would download and decode the video behind slide 1 on every visit
@@ -202,6 +215,9 @@ export type HeroSlide = {
   media: ReactNode | ((play: boolean) => ReactNode);
   /** The text block, set left on the site gutter (centred on a phone). */
   content: ReactNode;
+  /** A video to watch full screen, with sound and controls. While this slide
+      is showing, a play button sits beside the arrows. See VideoPlayer. */
+  watch?: { src: string; poster: string; label: string };
 };
 
 /**
@@ -241,6 +257,11 @@ export function HeroCarousel({
   /** Where the text was let go on the slide a drag just left, so it carries on
       from there as it fades instead of snapping back. */
   const [leaveX, setLeaveX] = useState(0);
+  /** The video open full screen, or null. The slider holds still under it. */
+  const [watching, setWatching] = useState<HeroSlide["watch"] | null>(null);
+  const player = useRef<VideoPlayerHandle>(null);
+  const current = slides[index]?.watch;
+  const anyWatch = slides.some((s) => s.watch);
 
   const go = useCallback(
     (step: number) => setIndex((i) => (i + step + count) % count),
@@ -258,10 +279,10 @@ export function HeroCarousel({
   // Keyed on `index`, so a manual change restarts the full interval rather
   // than advancing again a moment later.
   useEffect(() => {
-    if (paused || reduced || count < 2) return;
+    if (paused || reduced || watching || count < 2) return;
     const id = window.setTimeout(() => go(1), INTERVAL);
     return () => window.clearTimeout(id);
-  }, [index, paused, reduced, go, count]);
+  }, [index, paused, reduced, watching, go, count]);
 
   // Once the slide that was dragged away is fully faded, put its text back.
   useEffect(() => {
@@ -270,7 +291,7 @@ export function HeroCarousel({
     return () => window.clearTimeout(id);
   }, [leaveX]);
 
-  const running = !paused && !reduced && dragX === null;
+  const running = !paused && !reduced && !watching && dragX === null;
 
   const endDrag = (commit: boolean) => {
     if (commit && dragX !== null && Math.abs(dragX) > SWIPE) {
@@ -299,7 +320,7 @@ export function HeroCarousel({
       /* Mouse, pen and touch alike. A press on a control or a slide's button
          is left to it, so clicking one is never read as a drag. */
       onPointerDown={(e) => {
-        if (e.button !== 0 || (e.target as HTMLElement).closest("a, button")) return;
+        if (e.button !== 0 || (e.target as HTMLElement).closest("a, button, dialog")) return;
         dragStart.current = e.clientX;
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
@@ -315,7 +336,7 @@ export function HeroCarousel({
       {slides.map((slide, i) => (
         <Slide key={slide.key} active={index === i} label={`${i + 1} / ${count}`}>
           {typeof slide.media === "function"
-            ? slide.media(index === i && !reduced)
+            ? slide.media(index === i && !reduced && !watching)
             : slide.media}
           <Scrim mobile="foot" />
           <SlideBody active={index === i} dragX={dragX} leaveX={leaveX}>
@@ -371,16 +392,46 @@ export function HeroCarousel({
             </div>
           </div>
 
-          <div className="hidden items-center gap-2 md:flex">
-            <ArrowButton label="Previous slide" onClick={() => go(-1)}>
-              <CaretLeftIcon size={18} weight="bold" />
-            </ArrowButton>
-            <ArrowButton label="Next slide" onClick={() => go(1)}>
-              <CaretRightIcon size={18} weight="bold" />
-            </ArrowButton>
+          <div className="flex items-center gap-2">
+            {/* Its slot is kept on every slide, hidden where there is nothing
+                to watch, so the row never shifts as slides change. Shown on a
+                phone too, where the arrows are not. */}
+            {anyWatch && (
+              <div className={current ? undefined : "invisible"}>
+                <ArrowButton
+                  label="Play video full screen"
+                  disabled={!current}
+                  onClick={() => {
+                    if (!current) return;
+                    setWatching(current);
+                    // Synchronously, inside the click: browsers allow full
+                    // screen and playback with sound only from a user gesture.
+                    player.current?.open(current);
+                  }}
+                >
+                  <PlayIcon size={16} weight="fill" />
+                </ArrowButton>
+              </div>
+            )}
+            <div className="hidden items-center gap-2 md:flex">
+              <ArrowButton label="Previous slide" onClick={() => go(-1)}>
+                <CaretLeftIcon size={18} weight="bold" />
+              </ArrowButton>
+              <ArrowButton label="Next slide" onClick={() => go(1)}>
+                <CaretRightIcon size={18} weight="bold" />
+              </ArrowButton>
+            </div>
           </div>
         </div>
       </div>
+
+      {anyWatch && (
+        <VideoPlayer
+          ref={player}
+          label={watching?.label ?? ""}
+          onClose={() => setWatching(null)}
+        />
+      )}
 
       <style>{`
         @keyframes hero-progress {
@@ -593,13 +644,119 @@ export function Scrim({ mobile = "wash" }: { mobile?: "wash" | "foot" }) {
   );
 }
 
+type VideoPlayerHandle = {
+  open: (video: { src: string; poster: string }) => void;
+};
+
+/**
+ * A slide's video, watched on purpose: full screen, from the start, with
+ * sound and the browser's own controls.
+ *
+ * A modal <dialog> that is itself put full screen, so the close button rides
+ * along. `open` is called straight from the button's click, because browsers
+ * grant full screen and playback with sound only inside a user gesture; a
+ * state change and an effect would be one step too late for some of them.
+ * Where sound is refused anyway, it plays muted and the controls can unmute.
+ *
+ * Where an element cannot go full screen (Safari on iPhone), the dialog still
+ * fills the screen, and the video's own controls offer the system player.
+ *
+ * Leaving full screen (Esc, the system gesture) closes it as well, so one Esc
+ * is all it takes; so does the video ending, or the close button.
+ */
+function VideoPlayer({
+  ref,
+  label,
+  onClose,
+}: {
+  ref: Ref<VideoPlayerHandle>;
+  label: string;
+  onClose: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      open({ src, poster }) {
+        const d = dialog.current;
+        const v = video.current;
+        if (!d || !v) return;
+        // Set on the element, not through props: a re-render must not reload
+        // a video that is playing.
+        if (v.getAttribute("src") !== src) {
+          v.src = src;
+          v.poster = poster;
+        } else {
+          v.currentTime = 0;
+        }
+        v.muted = false;
+        d.showModal();
+        d.requestFullscreen?.().catch(() => {});
+        v.play().catch(() => {
+          v.muted = true;
+          v.play().catch(() => {});
+        });
+      },
+    }),
+    [],
+  );
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement && d.open) d.close();
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-label={label}
+      onClose={() => {
+        video.current?.pause();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        onClose();
+      }}
+      /* No display class here: it would override the closed dialog's
+         display: none. The layout is on the div inside. */
+      className="m-0 h-dvh max-h-none w-screen max-w-none cursor-auto bg-black p-0 text-white select-auto backdrop:bg-black"
+    >
+      <div className="relative flex h-full w-full items-center justify-center">
+        <video
+          ref={video}
+          controls
+          playsInline
+          preload="none"
+          onEnded={() => dialog.current?.close()}
+          className="h-full w-full object-contain"
+        />
+        <button
+          type="button"
+          aria-label="Close video"
+          onClick={() => dialog.current?.close()}
+          className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition-[background-color,scale] duration-150 ease-out hover:bg-white/25 active:scale-95 md:top-6 md:right-6"
+        >
+          <XIcon size={18} weight="bold" />
+        </button>
+      </div>
+    </dialog>
+  );
+}
+
 function ArrowButton({
   label,
   onClick,
+  disabled,
   children,
 }: {
   label: string;
   onClick: () => void;
+  disabled?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -607,6 +764,7 @@ function ArrowButton({
       type="button"
       aria-label={label}
       onClick={onClick}
+      disabled={disabled}
       className="flex size-11 items-center justify-center rounded-full border border-ink/15 bg-white/60 text-ink backdrop-blur transition-[background-color,scale] duration-150 ease-out hover:bg-white active:scale-95"
     >
       {children}
