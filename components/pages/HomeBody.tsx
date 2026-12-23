@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { WhyMevo } from "@/components/sections/WhyMevo";
+import { DiscoverMevo } from "@/components/sections/DiscoverMevo";
 import { DoorCollection } from "@/components/sections/DoorCollection";
 import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -57,6 +58,7 @@ export function HomeBody({ locale = "EN" }: { locale?: Locale }) {
             and ProductGrid are both pulled up 110svh over a pinned frame and
             both hold the same 250svh runway, so either order keeps the chain,
             and Stats now rides over WhyMevo's frame. */}
+        <DiscoverMevo />
         <DoorCollection />
         {/* The six-product grid is hidden for now. To bring it back, import
             ProductGrid and render <ProductGrid /> here again; WhyMevo now
