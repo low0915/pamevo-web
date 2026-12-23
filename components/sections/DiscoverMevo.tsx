@@ -41,8 +41,13 @@ export function DiscoverMevo() {
   return (
     <section
       aria-labelledby="discover-mevo-heading"
-      className="relative bg-bg px-6 pt-20 pb-20 md:px-8 md:pt-28 md:pb-28 lg:px-10"
+      className="relative overflow-hidden bg-bg px-6 pt-20 pb-20 md:px-8 md:pt-28 md:pb-28 lg:px-10"
     >
+      {/* Soft blue glow, same asset as WhyMevo */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[120%] -translate-x-1/2 -translate-y-1/2 bg-[url(/why-mevo-glow.svg)] bg-[length:100%_100%] bg-no-repeat opacity-60"
+      />
       <h2
         id="discover-mevo-heading"
         className="text-center text-[clamp(1.75rem,3.2vw,3.25rem)] leading-[1.05] font-medium tracking-tight text-ink"
@@ -51,7 +56,7 @@ export function DiscoverMevo() {
       </h2>
 
       <div
-        className={`mx-auto mt-10 grid max-w-6xl gap-6 md:mt-14 ${
+        className={`mx-auto mt-10 grid max-w-7xl gap-6 md:mt-14 ${
           VIDEOS.length === 1
             ? "grid-cols-1 max-w-xl"
             : "grid-cols-1 md:grid-cols-2"
@@ -86,7 +91,7 @@ function VideoCard({
       type="button"
       aria-label={`Play: ${video.alt}`}
       onClick={onPlay}
-      className="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-2xl bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-lg bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       {/* Poster as a <video> element so the browser can decode the poster
           attribute natively, and we get `object-cover` cropping the portrait
