@@ -28,8 +28,11 @@ const VIDEOS: VideoEntry[] = [
     poster: "/mevo-door-window-systems-poster.jpg",
     alt: "PA Projects systems door and window presentation",
   },
-  // Drop the second video here: convert it the same way (see commit), add
-  // its poster, and push another { src, poster, alt } entry.
+  {
+    src: "/mevo-window-installation.mp4",
+    poster: "/mevo-window-installation-poster.jpg",
+    alt: "PA Projects and MEVO Malaysia company introduction",
+  },
 ];
 
 export function DiscoverMevo() {
